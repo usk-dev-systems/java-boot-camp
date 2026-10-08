@@ -32,12 +32,12 @@
 6つのソフトが上から順番にインストールされます。
 
 ```powershell
-winget install --id Git.Git -e --source winget --accept-package-agreements --accept-source-agreements
-winget install --id EclipseAdoptium.Temurin.21.JDK -e --source winget --accept-package-agreements --accept-source-agreements
-winget install --id JetBrains.IntelliJIDEA -e --source winget --accept-package-agreements --accept-source-agreements
-winget install --id Microsoft.VCRedist.2015+.x64 -e --source winget --accept-package-agreements --accept-source-agreements
-winget install --id Oracle.MySQL -e --version 8.4.9 --source winget --accept-package-agreements --accept-source-agreements
-winget install --id Oracle.MySQLWorkbench -e --source winget --accept-package-agreements --accept-source-agreements
+winget install --id Git.Git -e --accept-package-agreements --accept-source-agreements
+winget install --id EclipseAdoptium.Temurin.21.JDK -e --accept-package-agreements --accept-source-agreements
+winget install --id JetBrains.IntelliJIDEA -e --accept-package-agreements --accept-source-agreements
+winget install --id Microsoft.VCRedist.2015+.x64 -e --accept-package-agreements --accept-source-agreements
+winget install --id Oracle.MySQL -e --version 8.4.9 --accept-package-agreements --accept-source-agreements
+winget install --id Oracle.MySQLWorkbench -e --accept-package-agreements --accept-source-agreements
 ```
 
 - 途中で何度か進行状況のバーが表示されます。**ウィンドウは閉じずに** 待ってください

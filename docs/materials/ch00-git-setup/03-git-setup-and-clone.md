@@ -41,6 +41,7 @@ cd C:\dev
 ## 3-3. リポジトリを clone する（5分）
 
 1. ブラウザで、事前準備で作った `java-bootcamp-learner` リポジトリの画面を開く
+   - 画面左上のブランチの表示が **`develop`** になっていることを確かめる。`main` になっていたら、「Settings」→「General」の「Default branch」の横にある ⇄ ボタンを押し、`develop` を選んで「Update」を押す（clone したときに、最初から develop が取り出されるようにするため）
 2. 緑色の **「Code」** ボタン → **「HTTPS」** タブ → URL の右のコピーボタンを押す
 3. ターミナルで、`git clone ` の後ろにコピーした URL を貼り付けて Enter
 
@@ -57,10 +58,16 @@ git clone https://github.com/＜自分のユーザー名＞/java-bootcamp-learne
 
 ## 3-4. ブランチを作って切り替える（3分）
 
-clone したフォルダに移動し、Ch1 の練習用のブランチ（下書き）を作ります。
+clone したフォルダに移動し、今いるブランチが develop であることを確かめてから、Ch1 の練習用のブランチ（下書き）を作ります。
 
 ```powershell
 cd C:\dev\java-bootcamp-learner
+git branch
+```
+
+✅ `* develop` と表示されることを確かめます（`* main` と表示された場合は、`git switch develop` を実行してから次へ進みます）。
+
+```powershell
 git switch -c ch01-java-basics
 git branch
 ```
@@ -69,7 +76,7 @@ git branch
 
 ```
 * ch01-java-basics
-  main
+  develop
 ```
 
 これで、明日からのコードはすべてこの下書き（`ch01-java-basics`）に記録されます。

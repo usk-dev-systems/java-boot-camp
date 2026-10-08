@@ -8,7 +8,7 @@
 |---|---|---|
 | 10/13（火） | 講師 | **キックオフミーティング** で、Ch0 の手順書を **単独で** 渡す（`docs/materials/ch00-git-setup/` の PDF または Markdown 一式）。あわせて講師の GitHub ユーザー名を伝える。時間があれば、その場で [00 事前準備](../materials/ch00-git-setup/00-before-the-day.md) を一緒に進める |
 | 10/13（火）〜14（水） | 学習者 | 00 事前準備を済ませ、リポジトリの URL を講師に送る |
-| 10/14（水） | 講師 | collaborator の招待を承認し、`learner-template/` の中身を学習者のリポジトリの main に push する（手順は §3）。**push はオーナーの承認を得てから行う** |
+| 10/14（水） | 講師 | collaborator の招待を承認し、`learner-template/` の中身を学習者のリポジトリの develop と main に push する（**develop を先に push** して既定のブランチにする）（手順は §3）。**push はオーナーの承認を得てから行う** |
 | 10/14（水）前後 | 講師 | Windows で Ch0 の手順を通しで確認する（§2）。日程が前後した場合も、10/15 の朝までに 01 の winget コマンドだけは確認しておく |
 | 10/15（木） | 学習者 | Ch0 当日の手順（01〜06）。講師は通話で同席できる状態にしておく |
 
@@ -30,6 +30,7 @@
 | 8 | `EnvCheck` の日本語が文字化けせずに表示されるか | 05 の 5-5 |
 | 9 | 確認スクリプトが Windows PowerShell 5.1 でエラーなく動き、全項目 OK になるか | 06 |
 | 10 | 当日分（01〜06）が2時間程度で終わるか | README の所要時間 |
+| 11 | 初期内容の push 後、学習者のリポジトリの既定のブランチが develop になっているか。変更画面（Settings → General → Default branch）の操作が手順書のとおりか | 03 の 3-3 |
 
 ## 3. 学習者のリポジトリに初期内容を入れる手順（10/14）
 
@@ -44,12 +45,18 @@ cd /tmp/learner-init
 git init -b main
 git add .
 git commit -m "chore: 学習用リポジトリの初期内容を配付"
+git branch develop
 git remote add origin https://github.com/<学習者のユーザー名>/java-bootcamp-learner.git
+
+# 空のリポジトリに最初に push したブランチが既定のブランチになるため、develop を先に送る
+git push -u origin develop
 git push -u origin main
 ```
 
+- push 後、学習者のリポジトリの画面で、既定のブランチが develop になっていることを確かめる。main になっていた場合は、学習者が Ch0 の 03 の 3-3 で直す（既定のブランチは所有者しか変えられない）
+
 - 講師の Git のメールアドレスも noreply にしておく（学習者のリポジトリの履歴に残るため）
-- `docs/` は空のまま配付し、共通ルールと Ch1 の教材は 10/15 中に配付 PR で追加する
+- `docs/` は空のまま配付し、共通ルールと Ch1 の教材は 10/15 中に **develop への配付 PR** で追加する（学習者は教材を GitHub の画面で読めばよい。Ch1 の自動チェック用テストは初期内容に含まれているので、作業用のブランチに pull し直す必要はない）
 
 ## 4. 当日の同席のポイント
 

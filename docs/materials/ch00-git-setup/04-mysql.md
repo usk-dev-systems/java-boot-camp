@@ -60,10 +60,12 @@ SELECT VERSION(), @@character_set_server;
 
 Ch3 ではターミナルから MySQL を操作することもあります。そのための設定を今のうちに済ませます。
 
-1. ターミナルに次の1行を貼り付けて Enter（MySQL のコマンドの場所を、自分のアカウントの設定に追加します）
+1. ターミナルに次の3行をまとめて貼り付けて Enter（MySQL のコマンドの場所を、自分のアカウントの設定に追加します）
 
 ```powershell
-[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ';C:\Program Files\MySQL\MySQL Server 8.4\bin', 'User')
+$mysqlBin = 'C:\Program Files\MySQL\MySQL Server 8.4\bin'
+$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+[Environment]::SetEnvironmentVariable('Path', "$userPath;$mysqlBin", 'User')
 ```
 
 2. **ターミナルを閉じて、開き直す**

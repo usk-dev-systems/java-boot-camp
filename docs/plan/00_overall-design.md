@@ -624,8 +624,9 @@ java-boot-camp/
 │   └── instructor/               # 講師ガイド：週次レビューの手順、章ごとのレビュー観点、よくある誤答、補足資料
 ├── app-complete/                 # 申請管理アプリの完成版（フロント完成版・バックエンド完成版・テスト完成版）
 ├── practice-complete/            # practice/ の配付用の正本と自動チェック用テスト
-├── answers/                      # 章ごとの模範解答（ch01〜ch10）
-│   ├── ch01/
+├── answers/                      # 模範解答
+│   ├── practice-java/            # Ch1〜Ch2 の模範解答（Maven プロジェクト。テストは learner-template のものを参照）
+│   ├── ch01/                     # 章ごとの解説（練習問題の答えなど）
 │   └── ...
 ├── bugs/                         # Ch9 の不具合シナリオ
 │   └── NN-<名前>/

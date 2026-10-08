@@ -4,7 +4,7 @@
 
 ## 課題の模範解答
 
-`src/main/java/bootcamp/ch02/` にあります。**ch02-02〜ch02-10 をすべて終えた最終形** です（例えば `Employee` には ch02-07 の入力チェックまで入っています）。途中の課題の時点の学習者のコードと比べるときは、その課題の範囲だけを見てください。
+[`../practice-java/src/main/java/bootcamp/ch02/`](../practice-java/src/main/java/bootcamp/ch02/) にあります。**ch02-02〜ch02-10 をすべて終えた最終形** です（例えば `Employee` には ch02-07 の入力チェックまで入っています）。途中の課題の時点の学習者のコードと比べるときは、その課題の範囲だけを見てください。
 
 | 課題 | ファイル |
 |---|---|
@@ -22,12 +22,7 @@
 
 ### 動作確認の方法（制作環境）
 
-```bash
-cp -r learner-template/practice/java/. /tmp/check/
-cp -r answers/ch01/src/. /tmp/check/src/
-cp -r answers/ch02/src/. /tmp/check/src/
-cd /tmp/check && mvn -q test   # Ch1・Ch2 あわせて42件すべて成功すること
-```
+[answers/README.md](../README.md#動作確認) を参照してください。
 
 ## 演習・練習問題の答え
 

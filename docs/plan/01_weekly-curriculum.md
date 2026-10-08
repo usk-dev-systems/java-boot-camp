@@ -15,8 +15,8 @@
 
 | 日付 | 章 | 内容 | 優先度 | Git | 課題・成果物 |
 |---|---|---|---|---|---|
-| 10/15（木） | Ch0 | 午前：GitHub アカウント作成、Git インストール、初期設定（名前・メール・改行コード）、GitHub の認証、リポジトリとは何か、clone、ブランチの作成と切り替え。午後：JDK 21・IntelliJ のインストール、**MySQL と MySQL Workbench のインストール、文字コード（utf8mb4）の確認、接続確認**（中身は Ch3 で学ぶ） | 必 | clone、`git switch -c`、`git switch` | 学習者用リポジトリを clone し、`ch01-java-basics` ブランチを作る。MySQL Workbench から接続し、用意された確認用の SELECT が実行できる |
-| 10/16（金） | Ch1 | 最初の30分：共通ルール（AI 利用・質問の仕方）を読む。プログラミングとは何か、Java プログラムの構造、main メソッド、`System.out.println`、上から順に実行されること、コンパイルエラーを読む | 必 | **初めての** `status`・`diff`・`add`・`commit`・`push` | Hello World と自己紹介の表示プログラム |
+| 10/15（木） | Ch0 | **目標2時間**（アカウント作成とリポジトリ作成は前日までの事前準備で済ませておく）：winget で Git・JDK 21・IntelliJ・MySQL・MySQL Workbench を一括インストール（待ち時間に Git の考え方を読む）→ Git の初期設定（noreply アドレス・改行コード）→ clone とブランチ作成 → **MySQL の初期設定と Workbench での接続確認**（中身は Ch3 で学ぶ）→ IntelliJ で Java を実行 → 確認スクリプト。残りの時間：共通ルール（AI 利用・質問の仕方）を読み、Ch1 の最初のテーマへ先に進む | 必 | clone、`git switch -c`、`git switch` | 学習者用リポジトリを clone し、`ch01-java-basics` ブランチを作る。MySQL Workbench から接続し、用意された確認用の SELECT が実行できる |
+| 10/16（金） | Ch1 | （10/15 に読めなかった場合は最初の30分で共通ルールを読む）プログラミングとは何か、Java プログラムの構造、main メソッド、`System.out.println`、上から順に実行されること、コンパイルエラーを読む | 必 | **初めての** `status`・`diff`・`add`・`commit`・`push` | Hello World と自己紹介の表示プログラム |
 | 10/17（土）〜18（日） | — | バッファ：環境構築の残り（特に MySQL が終わらなかった場合）、Ch1 の復習 | — | — | — |
 
 ## W2：10/19（月）〜10/25（日） ／ 平日5日・40h

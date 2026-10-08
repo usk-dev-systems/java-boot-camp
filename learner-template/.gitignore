@@ -1,0 +1,22 @@
+# ビルドの成果物（ソースから毎回作り直せるので記録しない）
+target/
+out/
+build/
+
+# IntelliJ IDEA の個人設定（PC ごとに違うため記録しない）
+.idea/
+*.iml
+
+# OS が自動で作るファイル
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ログ
+*.log
+
+# パスワードなどの秘密情報を書いたファイル（誤って記録しないため）
+.env
+*.env
+application-local.yml
+application-local.properties

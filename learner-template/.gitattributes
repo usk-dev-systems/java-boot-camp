@@ -1,0 +1,11 @@
+# リポジトリ内の改行は LF にそろえる（Windows では取り出すときに CRLF へ変換される）
+* text=auto
+
+# Windows でしか実行しないスクリプトは、CRLF でないと正しく動かないことがある
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Linux / macOS 向けのスクリプトは LF のまま
+*.sh text eol=lf
+mvnw text eol=lf

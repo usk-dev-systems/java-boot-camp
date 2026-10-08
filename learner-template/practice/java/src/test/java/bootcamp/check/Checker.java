@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -67,11 +69,99 @@ public final class Checker {
         }
     }
 
-    private static Class<?> findClass(String className) {
+    /** クラスを名前で探す。見つからなければ分かりやすいメッセージで失敗させる。 */
+    public static Class<?> findClass(String className) {
         try {
             return Class.forName(className);
         } catch (ClassNotFoundException e) {
             return fail("クラス " + className + " が見つかりません。課題文のとおりのパッケージ名・クラス名で作ってください。");
+        }
+    }
+
+    /** コンストラクタを呼んでインスタンスを作る。 */
+    public static Object create(String className, Class<?>[] parameterTypes, Object... args) {
+        Constructor<?> constructor = findConstructor(className, parameterTypes);
+        try {
+            return constructor.newInstance(args);
+        } catch (InvocationTargetException e) {
+            return fail(className + " のコンストラクタでエラーが起きました: " + e.getCause(), e.getCause());
+        } catch (ReflectiveOperationException e) {
+            return fail(className + " のインスタンスを作れません。クラスとコンストラクタが public か確認してください。", e);
+        }
+    }
+
+    /** コンストラクタを呼び、例外が投げられることを確かめて、その例外を返す。 */
+    public static Throwable thrownByCreate(String className, Class<?>[] parameterTypes, Object... args) {
+        Constructor<?> constructor = findConstructor(className, parameterTypes);
+        try {
+            constructor.newInstance(args);
+        } catch (InvocationTargetException e) {
+            return e.getCause();
+        } catch (ReflectiveOperationException e) {
+            return fail(className + " のインスタンスを作れません。クラスとコンストラクタが public か確認してください。", e);
+        }
+        return fail(className + " のコンストラクタで例外が投げられませんでした。課題文の条件を確認してください。");
+    }
+
+    /** インスタンスのメソッドを呼び出し、戻り値を返す（親クラスから受け継いだメソッドも呼べる）。 */
+    public static Object call(Object target, String methodName, Class<?>[] parameterTypes, Object... args) {
+        Method method = findMethod(target.getClass(), methodName, parameterTypes);
+        try {
+            return method.invoke(target, args);
+        } catch (InvocationTargetException e) {
+            return fail(methodName + " の実行中にエラーが起きました: " + e.getCause(), e.getCause());
+        } catch (IllegalAccessException e) {
+            return fail(methodName + " を呼び出せません。public になっているか確認してください。", e);
+        }
+    }
+
+    /** 引数なしのメソッドを呼び出す（getter などの呼び出しを短く書くため）。 */
+    public static Object call(Object target, String methodName) {
+        return call(target, methodName, new Class<?>[0]);
+    }
+
+    /** インスタンスのメソッドを呼び、例外が投げられることを確かめて、その例外を返す。 */
+    public static Throwable thrownByCall(Object target, String methodName, Class<?>[] parameterTypes, Object... args) {
+        Method method = findMethod(target.getClass(), methodName, parameterTypes);
+        try {
+            method.invoke(target, args);
+        } catch (InvocationTargetException e) {
+            return e.getCause();
+        } catch (IllegalAccessException e) {
+            return fail(methodName + " を呼び出せません。public になっているか確認してください。", e);
+        }
+        return fail(methodName + " で例外が投げられませんでした。課題文の条件を確認してください。");
+    }
+
+    /** static 以外のフィールドがすべて private であることを確かめる（カプセル化の確認）。 */
+    public static void assertFieldsArePrivate(String className) {
+        Class<?> target = findClass(className);
+        for (Field field : target.getDeclaredFields()) {
+            if (Modifier.isStatic(field.getModifiers()) || field.isSynthetic()) {
+                continue;
+            }
+            if (!Modifier.isPrivate(field.getModifiers())) {
+                fail(className + " のフィールド " + field.getName() + " が private になっていません。");
+            }
+        }
+    }
+
+    private static Constructor<?> findConstructor(String className, Class<?>[] parameterTypes) {
+        Class<?> target = findClass(className);
+        try {
+            return target.getConstructor(parameterTypes);
+        } catch (NoSuchMethodException e) {
+            return fail(className + " に public なコンストラクタ " + target.getSimpleName() + "(" + describe(parameterTypes)
+                    + ") がありません。引数の型と順番が課題文と同じか確認してください。");
+        }
+    }
+
+    private static Method findMethod(Class<?> target, String methodName, Class<?>[] parameterTypes) {
+        try {
+            return target.getMethod(methodName, parameterTypes);
+        } catch (NoSuchMethodException e) {
+            return fail(target.getSimpleName() + " に public なメソッド " + methodName + "(" + describe(parameterTypes)
+                    + ") がありません。メソッド名と引数の型が課題文と同じか確認してください。");
         }
     }
 

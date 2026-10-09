@@ -126,13 +126,17 @@ spring:
 | ApprovalRequestControllerTest | MockMvc ＋ 認証済みユーザー | Ch10 で学習者が書く（F17・推奨） |
 | SecurityConfigTest | MockMvc。未ログインで 401、権限不足で 403 | Ch7 の講師用の確認だけに使う |
 
+- 社員・部署の Controller のテストは `@AutoConfigureMockMvc(addFilters = false)` で認証を外して書く。こうすると、認証がない Ch5〜Ch6 の学習者版でも同じテストがそのまま動く
+- 申請の Controller のテストと SecurityConfigTest は、`SecurityConfig` を読み込み、`user(...)` と `csrf()` を付けて送る
+- 完成版の合計：66件（2026-10-09 時点）。わざと不具合を入れて、テストが失敗することも確かめている
+
 ## 8. 学習者版の作り方（段階）
 
 完成版（`app-complete/`）から、ファイル単位で取り除いて学習者版を作る（TODO コメントは残さない。全体設計 §18.1）。
 
 | 段階 | 配付する日 | 完成版から取り除いておくもの |
 |---|---|---|
-| S5（Ch5 の開始） | 11/17 | （pom.xml の Security の starter を `spring-security-crypto` に置き換える）部署の Service・Controller・DTO、申請種別のすべて、申請と承認履歴のすべて（entity・repository・service・controller・dto）、経費集計、認証（security・config・AuthController）、Security の依存、F02 の検索、F03 の形式チェック、F06 のページング、`departments.extension` のカラム、Employee 以外のテスト |
+| S5（Ch5 の開始） | 11/17 | （pom.xml の Security の starter を `spring-security-crypto` に置き換える）部署の Service・Controller・DTO、申請種別のすべて、申請と承認履歴のすべて（entity・repository・service・controller・dto）、経費集計、認証（security・config の SecurityConfig・AuthController）、Security の依存、`GlobalExceptionHandler` の `AccessDeniedException` の扱い（Security のクラスを使うため。Ch7 で足す）、F02 の検索、F03 の形式チェック、F06 のページング、`departments.extension` のカラム、Employee 以外のテスト |
 | S7（Ch7 の開始） | 12/3 | 配付 PR で **追加** する：Security の依存、`LoginUser`・`LoginUserDetailsService`（読む部品として） |
 | S10（Ch10 の開始） | 12/17 | 配付 PR で **追加** する：Ch10 の Issue 一式（`docs/` と GitHub の Issue） |
 
@@ -155,9 +159,11 @@ spring:
 | B07 | Service に `@Service` がない | 起動しない | `required a bean of type '...DepartmentService' that could not be found` | 必須 |
 | B08 | application.yml のインデントのずれ | 起動しない、または設定が効かない | YAML のエラー、設定値のログ | 必須 |
 | B09 | Repository のメソッド名の打ち間違い（派生クエリ） | 起動しない | `No property 'nmae' found for type 'Employee'` | 必須 |
-| B10 | 承認の権限判定で、部署の比較に `==` を使う | 同じ部署の上長なのに 403 | テストの失敗、Debugger で比較の結果を見る | 必須 |
+| B10 | 文字列の比較に `==` を使う（例：申請種別のコードで金額の要否を判定する処理を、`requestType.getCode() == "EXPENSE"` と書く） | 経費の申請で、金額がなくても受け付けてしまう | テストの失敗、Debugger で比較の結果を見る（Ch1 の equals の復習） | 必須 |
 | B11 | `@Transactional` がなく、状態の更新と履歴の追加の片方だけが保存される | 履歴だけ増えて状態が変わらない | DB を直接見る | 推奨 |
 | B12 | JSON の日付の形式違い | 申請で 400 | レスポンスの message、ログの `JsonParseException` 系 | 推奨 |
 | B13 | Security の URL 制限の順番の誤り | ADMIN なのにマスタを更新すると 403 | 403 の原因の切り分け | 発展 |
+
+> B10 は当初「部署 ID（Long）を `==` で比べる」としていたが、Java は -128〜127 の Long を同じオブジェクトとして使い回すため、ID の小さいサンプルデータでは不具合が再現しない（2026-10-09、P9 のテストで判明）。そのため文字列の比較に差し替えた。「小さい値ではたまたま動く」こと自体は、Ch9 の講師の補足として話してよい。
 
 > 表の「調べる手がかり」に書いたエラーメッセージは目安。Spring Boot・Hibernate・Jackson の版によって文面が変わるため、P15 で実際に再現して確定する。

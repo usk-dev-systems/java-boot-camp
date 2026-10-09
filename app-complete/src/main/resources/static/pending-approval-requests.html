@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>承認待ち | 申請管理システム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<header id="app-header" class="app-header"></header>
+<main class="page">
+<h1 class="page-title">承認待ち</h1>
+<div id="message" hidden></div>
+<form id="filter-form" class="toolbar">
+  <div class="field">
+    <label for="requestTypeCode">申請種別</label>
+    <select id="requestTypeCode" name="requestTypeCode">
+      <option value="">すべて</option>
+    </select>
+  </div>
+  <button type="submit" class="btn">絞り込む</button>
+</form>
+<div class="table-wrap">
+  <table class="list">
+    <thead><tr><th scope="col">申請日時</th><th scope="col">申請者</th><th scope="col">部署</th><th scope="col">種別</th><th scope="col">件名</th><th scope="col">金額・期間</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<div id="pager" class="pager" hidden></div>
+</main>
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages/pending-approval-requests.js"></script>
+</body>
+</html>

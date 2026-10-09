@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新規申請 | 申請管理システム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<header id="app-header" class="app-header"></header>
+<main class="page">
+<h1 class="page-title">新規申請</h1>
+<div id="message" hidden></div>
+<form id="request-form" class="form panel" novalidate hidden>
+  <div class="field">
+    <label for="requestTypeId">申請種別</label>
+    <select id="requestTypeId" name="requestTypeId" required>
+      <option value="">選択してください</option>
+    </select>
+    <span class="field-error" data-error-for="requestTypeId" hidden></span>
+  </div>
+  <div class="field">
+    <label for="title">件名</label>
+    <input id="title" name="title" type="text" placeholder="例：客先訪問の交通費" required>
+    <span class="field-error" data-error-for="title" hidden></span>
+  </div>
+  <div class="field" id="amount-field" hidden>
+    <label for="amount">金額（円）</label>
+    <input id="amount" name="amount" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="例：3200">
+    <span class="field-error" data-error-for="amount" hidden></span>
+  </div>
+  <div class="field-row" id="period-fields" hidden>
+    <div class="field">
+      <label for="startDate">開始日</label>
+      <input id="startDate" name="startDate" type="date">
+      <span class="field-error" data-error-for="startDate" hidden></span>
+    </div>
+    <div class="field">
+      <label for="endDate">終了日</label>
+      <input id="endDate" name="endDate" type="date">
+      <span class="field-error" data-error-for="endDate" hidden></span>
+    </div>
+  </div>
+  <div class="field">
+    <label for="content">内容・理由（任意）</label>
+    <textarea id="content" name="content" maxlength="1000"></textarea>
+    <span class="field-error" data-error-for="content" hidden></span>
+  </div>
+  <div class="actions">
+    <button type="submit" class="btn btn-primary">申請する</button>
+    <a class="btn" href="my-approval-requests.html">やめる</a>
+  </div>
+</form>
+</main>
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages/approval-request-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+/*
+ * 申請管理システム 共通スタイル
+ *
+ * レイアウトの考え方：上部に固定のメニュー、本文は最大 1080px の1段組み。
+ * 帳票のように「表とフォーム」が主役なので、飾り（影・グラデーション・動き）は使わない。
+ * 色は「中間色・青（主な操作）・赤（エラーと却下）・緑（承認済み）」の4系統だけ。
+ * 画面側では生の色を書かず、必ず下のトークンを使う。
+ */
+
+:root {
+  /* 中間色：わずかに青に寄せたグレー */
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --fg: #1f2430;
+  --muted: #5a6273;
+  --line: #d6dae1;
+  /* 青：主な操作・リンク・申請中 */
+  --accent: #2456c4;
+  --accent-fg: #ffffff;
+  --accent-weak: #e7edfa;
+  /* 赤：エラー・削除・却下 */
+  --danger: #b3261e;
+  --danger-fg: #ffffff;
+  --danger-weak: #fbeceb;
+  /* 緑：承認済み・完了 */
+  --success: #1d7348;
+  --success-weak: #e5f3eb;
+
+  --font-ui: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --font-data: "BIZ UDGothic", "BIZ UDPGothic", ui-monospace, "Consolas", monospace;
+  --fw-normal: 400;
+  --fw-bold: 700;
+
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+
+  --radius: 6px;
+  --page-width: 1080px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171c;
+    --surface: #1c2027;
+    --fg: #e6e9ef;
+    --muted: #9ba3b2;
+    --line: #313744;
+    --accent: #7ea4f5;
+    --accent-fg: #10151f;
+    --accent-weak: #1f2a43;
+    --danger: #f28b82;
+    --danger-fg: #10151f;
+    --danger-weak: #3a1f1e;
+    --success: #6cc39a;
+    --success-weak: #17322a;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #14171c;
+  --surface: #1c2027;
+  --fg: #e6e9ef;
+  --muted: #9ba3b2;
+  --line: #313744;
+  --accent: #7ea4f5;
+  --accent-fg: #10151f;
+  --accent-weak: #1f2a43;
+  --danger: #f28b82;
+  --danger-fg: #10151f;
+  --danger-weak: #3a1f1e;
+  --success: #6cc39a;
+  --success-weak: #17322a;
+  color-scheme: dark;
+}
+
+/* ---------- 土台 ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+/* hidden 属性は、display を指定したクラス（.section など）より必ず優先させる。
+   これがないと、JavaScript で隠したはずのボタンや欄が表示されてしまう */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-normal);
+  line-height: 1.7;
+}
+
+/* 見出しの太さはタグに任せず、太くしたい箇所だけ明示する */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: var(--fw-normal);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.data {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 上部のメニュー ---------- */
+
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.app-header-inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--sp-2) var(--sp-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-6);
+}
+
+.app-name {
+  font-weight: var(--fw-bold);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.app-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding-block: var(--sp-1);
+}
+
+.app-nav a:hover {
+  color: var(--fg);
+}
+
+.app-nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: var(--fw-bold);
+}
+
+.app-user {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- 本文 ---------- */
+
+.page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding-inline: var(--sp-4);
+  padding-block: var(--sp-6) var(--sp-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+
+.page-title {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+}
+
+.section-title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* 1つの対象をまとめて見せるときだけ使う枠（詳細やフォーム） */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--sp-4);
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-3);
+}
+
+.toolbar .spacer {
+  flex: 1 1 auto;
+}
+
+/* ---------- 表 ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+table.list {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-md);
+}
+
+table.list th,
+table.list td {
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+table.list td.wrap {
+  white-space: normal;
+  min-width: 12rem;
+}
+
+table.list th {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--muted);
+}
+
+table.list tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.list td.num {
+  text-align: right;
+}
+
+table.list tr.clickable {
+  cursor: pointer;
+}
+
+table.list tr.clickable:hover td {
+  background: var(--accent-weak);
+}
+
+.empty {
+  padding: var(--sp-6) var(--sp-4);
+  color: var(--muted);
+  text-align: center;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- 詳細 ---------- */
+
+dl.detail {
+  display: grid;
+  grid-template-columns: minmax(7rem, max-content) 1fr;
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0;
+}
+
+dl.detail dt {
+  color: var(--muted);
+}
+
+dl.detail dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 480px) {
+  dl.detail {
+    grid-template-columns: 1fr;
+    gap: 0 var(--sp-4);
+  }
+
+  dl.detail dd {
+    margin-bottom: var(--sp-2);
+  }
+}
+
+/* ---------- 状態のバッジ ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 0 var(--sp-2);
+  border-radius: var(--radius);
+  border: 1px solid currentColor;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.badge-applied {
+  color: var(--accent);
+  background: var(--accent-weak);
+}
+
+.badge-approved {
+  color: var(--success);
+  background: var(--success-weak);
+}
+
+.badge-rejected {
+  color: var(--danger);
+  background: var(--danger-weak);
+}
+
+.badge-withdrawn {
+  color: var(--muted);
+  background: var(--bg);
+}
+
+/* ---------- フォーム ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: 40rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.field label,
+.field .label {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+.field-row .field {
+  flex: 1 1 12rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="month"],
+select,
+textarea {
+  font: inherit;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--sp-2) var(--sp-3);
+  width: 100%;
+  max-width: 100%;
+}
+
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  margin: 0;
+}
+
+/* ---------- ボタン ---------- */
+
+.btn {
+  font: inherit;
+  font-weight: var(--fw-bold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 2.5rem;
+  padding: var(--sp-1) var(--sp-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--accent-weak);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--accent) 85%, var(--fg));
+}
+
+.btn-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger-weak);
+}
+
+.btn-danger-solid {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--danger-fg);
+}
+
+.btn-danger-solid:hover {
+  background: color-mix(in srgb, var(--danger) 85%, var(--fg));
+}
+
+.btn-small {
+  min-height: 2rem;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-sm);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* ---------- メッセージ ---------- */
+
+.message {
+  border-radius: var(--radius);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.message-error {
+  border-color: var(--danger);
+  background: var(--danger-weak);
+  color: var(--fg);
+}
+
+.message-success {
+  border-color: var(--success);
+  background: var(--success-weak);
+  color: var(--fg);
+}
+
+.message-info {
+  border-color: var(--accent);
+  background: var(--accent-weak);
+  color: var(--fg);
+}
+
+/* 行の中で削除を確かめる欄（ブラウザの confirm は使わない） */
+.confirm-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+
+/* ---------- ログイン ---------- */
+
+.login-box {
+  max-width: 24rem;
+  width: 100%;
+  margin: var(--sp-8) auto 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

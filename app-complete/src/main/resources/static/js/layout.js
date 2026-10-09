@@ -193,6 +193,19 @@ const Layout = (() => {
     }
   }
 
+  // 権限がない画面では、見出しとメッセージ以外（絞り込みの欄や空の表）を隠す
+  function hidePageContent() {
+    const main = document.querySelector("main");
+    if (!main) {
+      return;
+    }
+    Array.from(main.children).forEach((child) => {
+      if (!child.classList.contains("page-title") && child.id !== "message") {
+        child.hidden = true;
+      }
+    });
+  }
+
   /*
    * 画面の最初に呼ぶ。ログイン中の社員を取得して、上部のメニューを表示する。
    *
@@ -228,6 +241,7 @@ const Layout = (() => {
       if (container) {
         showMessage(container, "この画面を表示する権限がありません。", "error");
       }
+      hidePageContent();
       return null;
     }
     return { user, authEnabled };

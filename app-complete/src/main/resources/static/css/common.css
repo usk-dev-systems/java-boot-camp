@@ -557,9 +557,13 @@ textarea[aria-invalid="true"] {
 /* ---------- ログイン ---------- */
 
 .login-box {
-  max-width: 24rem;
+  max-width: 40rem;
   width: 100%;
   margin: var(--sp-8) auto 0;
+}
+
+.login-box .form {
+  max-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

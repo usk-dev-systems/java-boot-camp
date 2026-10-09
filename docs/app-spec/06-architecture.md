@@ -5,8 +5,8 @@
 | 項目 | 内容 |
 |---|---|
 | Java | 21 |
-| Spring Boot | 4.1.x（制作開始時点の最新パッチ版に固定。全体設計 §7） |
-| 依存（starter） | Web MVC、Data JPA、Validation、Security（**Ch7 の配付 PR で追加**）、Test |
+| Spring Boot | **4.1.1**（2026-10-09 時点の 4.1 系の最新。全体設計 §7） |
+| 依存（starter） | `spring-boot-starter-webmvc`、`-data-jpa`、`-validation`、`-security`（**学習者版では Ch7 の配付 PR で追加**）、テスト用の `-webmvc-test`・`-security-test`。学習者版は Ch5 の時点から `spring-security-crypto`（パスワードのハッシュ化だけのライブラリ）を入れておく（社員登録でパスワードをハッシュ化するため） |
 | DB ドライバ | MySQL Connector/J |
 | ビルド | Maven（Maven Wrapper `mvnw` を同梱） |
 | Lombok | **使わない**（初学者に getter などを見える形で読ませるため。Lombok を読む練習は Ch5 の推奨で別に行う） |
@@ -43,9 +43,9 @@ com.example.shinsei
 
 | パッケージ | クラス |
 |---|---|
-| exception | ResourceNotFoundException（404）、ConflictException（409）、GlobalExceptionHandler（`@RestControllerAdvice`） |
+| exception | ResourceNotFoundException（404）、ConflictException（409）、InputValidationException（400。Service の中で見つけた入力の誤りを、入力欄の名前つきで返す。R-33・R-34・R-43 で使う）、GlobalExceptionHandler（`@RestControllerAdvice`） |
 | security | LoginUser（`UserDetails` の実装。社員の ID・部署・ロールを持つ）、JsonAuthenticationHandlers（ログインの成功・失敗を JSON で返す） |
-| config | SecurityConfig |
+| config | SecurityConfig（URL の制限・ログイン・CSRF）、AppConfig（`PasswordEncoder` と `Clock`。Ch5 から使うので SecurityConfig とは分ける） |
 
 ### 層の分担（Ch5 で学習者に説明する内容）
 
@@ -64,7 +64,7 @@ spring:
   application:
     name: shinsei
   config:
-    import: optional:application-local.yml   # DB のパスワードはここに書く（Git に入れない）
+    import: optional:file:./application-local.yml   # DB のパスワードはここに書く（Git に入れない）
   datasource:
     url: jdbc:mysql://localhost:3306/shinsei
     username: bootcamp
@@ -81,7 +81,7 @@ logging:
     com.example.shinsei: DEBUG
 ```
 
-`application-local.yml`（学習者が自分で作る。`.gitignore` 済み）
+`application-local.yml`（学習者が自分で作る。**pom.xml と同じフォルダ** に置く。`.gitignore` 済み）
 
 ```yaml
 spring:
@@ -132,7 +132,7 @@ spring:
 
 | 段階 | 配付する日 | 完成版から取り除いておくもの |
 |---|---|---|
-| S5（Ch5 の開始） | 11/17 | 部署の Service・Controller・DTO、申請種別のすべて、申請と承認履歴のすべて（entity・repository・service・controller・dto）、経費集計、認証（security・config・AuthController）、Security の依存、F02 の検索、F03 の形式チェック、F06 のページング、`departments.extension` のカラム、Employee 以外のテスト |
+| S5（Ch5 の開始） | 11/17 | （pom.xml の Security の starter を `spring-security-crypto` に置き換える）部署の Service・Controller・DTO、申請種別のすべて、申請と承認履歴のすべて（entity・repository・service・controller・dto）、経費集計、認証（security・config・AuthController）、Security の依存、F02 の検索、F03 の形式チェック、F06 のページング、`departments.extension` のカラム、Employee 以外のテスト |
 | S7（Ch7 の開始） | 12/3 | 配付 PR で **追加** する：Security の依存、`LoginUser`・`LoginUserDetailsService`（読む部品として） |
 | S10（Ch10 の開始） | 12/17 | 配付 PR で **追加** する：Ch10 の Issue 一式（`docs/` と GitHub の Issue） |
 

@@ -151,6 +151,21 @@
 }
 ```
 
+### 承認履歴（ApprovalHistoryResponse・F18）
+
+```json
+[
+  { "actedAt": "2026-11-20T09:30:00", "actorName": "鈴木 一郎", "action": "APPLY", "actionLabel": "申請", "comment": null },
+  { "actedAt": "2026-11-20T17:00:00", "actorName": "佐藤 花子", "action": "APPROVE", "actionLabel": "承認", "comment": null }
+]
+```
+
+`actionLabel`：APPLY＝申請、APPROVE＝承認、REJECT＝却下、WITHDRAW＝取り下げ
+
+### ログイン中の社員（`GET /api/me`、ログイン成功時）
+
+`EmployeeResponse` と同じ形。画面は `id`・`name`・`role`・`departmentName`・`employeeCode` を使う。
+
 ### ページング（PageResponse）
 
 ```json
@@ -198,6 +213,6 @@
 | 400 Bad Request | 入力チェックの違反。JSON の形がおかしい | 入力内容に誤りがあります | `GlobalExceptionHandler`（`MethodArgumentNotValidException` など） |
 | 401 Unauthorized | 未ログイン。ログインの失敗 | ログインしてください ／ メールアドレスまたはパスワードが違います | Spring Security の設定 |
 | 403 Forbidden | 権限がない | この操作を行う権限がありません | Spring Security の設定、`AccessDeniedException` |
-| 404 Not Found | 指定した ID のデータがない。API のパスが存在しない | 部署（ID: 99）が見つかりません | `ResourceNotFoundException` |
+| 404 Not Found | 指定した ID のデータがない。API のパスが存在しない | 部署（ID: 99）が見つかりません | データがない：`ResourceNotFoundException`（ErrorResponse の形で返す）。パスがない：Spring Boot の既定の 404（ErrorResponse の形にしない）。**画面は、ErrorResponse の形かどうかで「データがない」と「まだ実装されていない」を見分ける** ので、`GlobalExceptionHandler` で `Exception` をまとめて 500 にするとき、パスがないときの例外（`NoResourceFoundException` など）を巻き込まないこと |
 | 409 Conflict | 重複・使用中・状態の不一致 | 部署コード D01 はすでに使われています ／ この申請はすでに処理されています | `ConflictException` |
 | 500 Internal Server Error | 想定外のエラー | システムエラーが発生しました | `GlobalExceptionHandler`（`Exception`）。**詳細はログにだけ出し、画面には出さない** |

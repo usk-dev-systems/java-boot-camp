@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>申請種別 | 申請管理システム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<header id="app-header" class="app-header"></header>
+<main class="page">
+<h1 class="page-title">申請種別</h1>
+<div id="message" hidden></div>
+<div class="table-wrap">
+  <table class="list">
+    <thead><tr id="head-row"><th scope="col">コード</th><th scope="col">名前</th><th scope="col">金額</th><th scope="col">期間</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<section class="section" id="form-section" hidden>
+  <h2 class="section-title" id="form-title">申請種別を登録</h2>
+  <form id="request-type-form" class="form panel" novalidate>
+    <div class="field-row">
+      <div class="field">
+        <label for="code">コード</label>
+        <input id="code" name="code" type="text" placeholder="例：TRAINING" required>
+        <span class="field-error" data-error-for="code" hidden></span>
+      </div>
+      <div class="field">
+        <label for="name">名前</label>
+        <input id="name" name="name" type="text" placeholder="例：研修参加" required>
+        <span class="field-error" data-error-for="name" hidden></span>
+      </div>
+    </div>
+    <div class="field">
+      <span class="label">申請のときに入力させる項目</span>
+      <label class="checkbox" for="requiresAmount"><input id="requiresAmount" name="requiresAmount" type="checkbox"> 金額</label>
+      <span class="field-error" data-error-for="requiresAmount" hidden></span>
+      <label class="checkbox" for="requiresPeriod"><input id="requiresPeriod" name="requiresPeriod" type="checkbox"> 期間（開始日・終了日）</label>
+      <span class="field-error" data-error-for="requiresPeriod" hidden></span>
+    </div>
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" id="submit-button">登録する</button>
+      <button type="button" class="btn" id="cancel-button" hidden>編集をやめる</button>
+    </div>
+  </form>
+</section>
+</main>
+<script src="js/api.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages/request-types.js"></script>
+</body>
+</html>

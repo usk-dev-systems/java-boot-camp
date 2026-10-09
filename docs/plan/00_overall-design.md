@@ -40,6 +40,7 @@
 | 2026-10-08 | コミットのメールアドレスは公開しない（GitHub の noreply アドレスを使う）。学習者にも同じ設定をさせる | オーナー |
 | 2026-10-08 | 学習者用リポジトリは **develop に集約** する（main＝完成版、develop＝教材の配付先と PR の向き先）。最終日に develop → main のリリース PR を体験する（§12・§17.3） | オーナー |
 | 2026-10-08 | 講師用リポジトリ（このリポジトリ）でも、完成した作業ブランチは develop にマージする（教材の最新版を制作側で一か所にそろえるため。学習者への配付とは無関係） | オーナー |
+| 2026-10-08 | 統合演習アプリの仕様を [docs/app-spec/](../app-spec/README.md) に作成。申請は `ApprovalRequest`（テーブル `approval_requests`、API `/api/approval-requests`）、入力 DTO は `〜Form`・出力 DTO は `〜Response` と命名する。CSRF は Spring Security 7.0 の `csrf.spa()` を使う。DB のパスワードは `application-local.yml`（Git に入れない）に書く | Claude（オーナー確認済みの方針の範囲） |
 | 2026-10-08 | 環境構築に時間をかけない。Ch0 は「丁寧かつ迅速」な手順書にし、当日2時間を目標にする（余った時間は Ch1 に回す） | オーナー |
 
 ---
@@ -429,7 +430,7 @@ Java（Ch1〜Ch2）は全体の約26%にとどめ、Spring Boot 以降（Ch5〜C
 
 ### 15.4 API の方針
 
-- 読み取りは GET、登録・更新・承認などの操作は POST を使う（例：`POST /api/departments/{id}/update`、`POST /api/requests/{id}/approve`）。要件書どおり PUT / PATCH を必須範囲から外すためです。実務では更新に PUT を使うことが多い点は付録Cで紹介します
+- 読み取りは GET、登録・更新・承認などの操作は POST を使う（例：`POST /api/departments/{id}/update`、`POST /api/approval-requests/{id}/approve`）。要件書どおり PUT / PATCH を必須範囲から外すためです。実務では更新に PUT を使うことが多い点は付録Cで紹介します
 - 削除は `DELETE` を使い、CRUD の中で実装上触れる程度にする
 - パッケージは **層ごと**（controller / service / repository / entity / dto / exception / config）に分ける。国内の既存案件でよく見る構成で、「同じ層の類似クラスを探す」練習にもなる
 

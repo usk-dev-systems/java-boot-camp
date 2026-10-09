@@ -9,6 +9,7 @@
 | [practice-java/](practice-java/) | Ch1〜Ch2 の課題の模範解答。単体で開ける Maven プロジェクト |
 | [ch01/README.md](ch01/README.md) | Ch1 の課題とファイルの対応、練習問題の答え |
 | [ch02/README.md](ch02/README.md) | Ch2 の課題とファイルの対応、練習問題の答え |
+| [ch03/](ch03/README.md) | Ch3 の模範解答の SQL、既存 SQL 読解の答え、練習問題の答え |
 
 `practice-java` には、自動チェック用のテストを置いていません。学習者用の雛形（`learner-template/practice/java/src/test/java`）のテストを、`pom.xml` の設定でそのまま参照しています。テストを2か所に置いて食い違うのを防ぐためです。
 

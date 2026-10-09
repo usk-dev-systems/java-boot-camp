@@ -1,2 +1,5 @@
 # 教材から生成した PDF など（tools/md2pdf で作り直せるので記録しない）
 dist/
+
+# Maven のビルド成果物
+target/

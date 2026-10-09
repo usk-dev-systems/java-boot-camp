@@ -4,7 +4,7 @@
 
 ## 課題の模範解答
 
-`src/main/java/bootcamp/ch01/` にあります。学習者の `practice/java` と同じパッケージ構成なので、そのまま重ねてテストを実行できます。
+[`../practice-java/src/main/java/bootcamp/ch01/`](../practice-java/src/main/java/bootcamp/ch01/) にあります。学習者の `practice/java` と同じパッケージ構成です。
 
 | 課題 | ファイル |
 |---|---|
@@ -16,12 +16,7 @@
 
 ### 動作確認の方法（制作環境）
 
-```bash
-# learner-template の practice/java に模範解答を重ねてテストする
-cp -r learner-template/practice/java/. /tmp/check/
-cp -r answers/ch01/src/. /tmp/check/src/
-cd /tmp/check && mvn -q test   # 15件すべて成功すること
-```
+[answers/README.md](../README.md#動作確認) を参照してください。
 
 ## 練習問題の答え
 

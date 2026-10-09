@@ -6,7 +6,7 @@
 |---|---|---|
 | フロントエンド（`src/main/resources/static/`） | 完成（全12画面） | P6 |
 | バックエンド（`src/main/java/`） | 完成（仕様書 03 の API すべて） | P8 |
-| テスト（`src/test/java/`） | これから | P9 |
+| テスト（`src/test/java/`） | 完成（66件。Service は Mockito、Controller は MockMvc） | P9 |
 
 技術：Java 21 / Spring Boot 4.1.1 / Spring Data JPA（Hibernate 7）/ Spring Security 7 / MySQL 8.4
 
@@ -43,6 +43,14 @@ docker run -d --name shinsei-mysql --network shinsei-net -e MYSQL_ROOT_PASSWORD=
 docker run -d --name shinsei-app --network shinsei-net -p 127.0.0.1:18080:8080 -v "$(pwd)":/w -w /w \
   -e SPRING_DATASOURCE_URL=jdbc:mysql://shinsei-mysql:3306/shinsei -e SPRING_DATASOURCE_PASSWORD=<bootcamp のパスワード> \
   maven:3.9-eclipse-temurin-21 mvn -B -q spring-boot:run
+```
+
+## テストの実行
+
+DB は使いません（Repository は Mock、Controller は `@WebMvcTest`）。
+
+```bash
+./mvnw test
 ```
 
 ## 構成

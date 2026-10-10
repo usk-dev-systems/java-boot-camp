@@ -1,0 +1,14 @@
+diff --git a/src/main/java/com/example/shinsei/service/DepartmentService.java b/src/main/java/com/example/shinsei/service/DepartmentService.java
+index 919ea8e..5271f55 100644
+--- a/src/main/java/com/example/shinsei/service/DepartmentService.java
++++ b/src/main/java/com/example/shinsei/service/DepartmentService.java
+@@ -49,7 +49,8 @@ public class DepartmentService {
+     @Transactional
+     public DepartmentResponse update(Long id, DepartmentForm form) {
+         Department department = getDepartment(id);
+-        if (departmentRepository.existsByCodeAndIdNot(form.getCode(), id)) {
++        // 部署コードを変えたときだけ、ほかの部署と重複していないかを確かめる
++        if (form.getCode() != department.getCode() && departmentRepository.existsByCode(form.getCode())) {
+             throw new ConflictException("部署コード " + form.getCode() + " はすでに使われています");
+         }
+         // Entity の値を変えるだけで、トランザクションの終わりに UPDATE 文が自動で発行される（save は不要）

@@ -3,10 +3,11 @@
 段階（仕様書 06 §8）:
 - S5：Ch5 の開始時点のアプリ一式。社員の機能だけが完成していて、部署の Entity と Repository がある
 - S7：Ch7 で追加する分だけ（認証の部品と pom.xml）。学習者が書いたコードを上書きしないよう、追加分だけを出す
+- CH8：Ch8 を終えた時点の標準の状態（S5 に Ch5〜Ch8 の模範解答と S7 を重ねたもの）。Ch9 の不具合シナリオの土台
 
 使い方（リポジトリの一番上で）:
     python3 tools/make-learner-version/make.py
-出力：dist/learner-app/S5/（そのまま学習者のリポジトリの app/ になる）、dist/learner-app/S7-delta/
+出力：dist/learner-app/S5/（そのまま学習者のリポジトリの app/ になる）、dist/learner-app/S7-delta/、dist/learner-app/CH8/
 
 作り方の方針：完成版をコピーし、まだ学習者が作っていない機能のファイルを取り除き、
 一部だけ学習者が作る機能のファイルは overrides/ の「学習者版の中身」で差し替える。
@@ -118,11 +119,21 @@ def make_s7_delta() -> Path:
     return out
 
 
+def make_ch8_reference() -> Path:
+    # Ch9 の不具合は、学習者ごとに違うコードではなく、全員に同じ「同僚が書いたコード」で調べさせるため、模範解答を重ねて作る
+    out = OUT / "CH8"
+    shutil.copytree(OUT / "S5", out)
+    for layer in (ROOT / "answers/ch05/app", ROOT / "answers/ch06/app", OUT / "S7-delta",
+                  ROOT / "answers/ch07/app", ROOT / "answers/ch08/app"):
+        overlay(layer, out)
+    return out
+
+
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    for path in (make_s5(), make_s7_delta()):
+    for path in (make_s5(), make_s7_delta(), make_ch8_reference()):
         files = sorted(p.relative_to(path).as_posix() for p in path.rglob("*") if p.is_file())
         print("作成：%s（%d ファイル）" % (path.relative_to(ROOT), len(files)))
 

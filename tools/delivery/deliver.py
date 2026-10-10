@@ -11,6 +11,7 @@ GitHub への push と Pull Request の作成は、外部への送信なので�
     python3 tools/delivery/deliver.py init  <学習者用リポジトリの clone のパス>   # 初回（10/14）
     python3 tools/delivery/deliver.py ch02  <学習者用リポジトリの clone のパス>   # 2回目以降（章ごと）
     python3 tools/delivery/deliver.py list                                       # 章ごとの配付物の一覧
+    python3 tools/delivery/deliver.py bugs  <学習者用リポジトリの clone のパス> 01 02 …  # Ch9 の不具合のブランチ
 """
 
 import shutil
@@ -63,7 +64,13 @@ CHAPTERS = {
 }
 
 # 学習者に絶対に届けてはいけないもの（コピー元にこれらが含まれていたら止める）
-FORBIDDEN = ["answers", "docs/instructor", "docs/plan", "app-complete", "application-local.yml"]
+FORBIDDEN = ["answers", "docs/instructor", "docs/plan", "app-complete", "bugs", "application-local.yml"]
+
+
+def is_forbidden(source: str) -> bool:
+    # "docs/instructor" のような2階層の名前も見つけられるよう、パスの区切りごと比べる
+    path = "/" + Path(source).as_posix().strip("/") + "/"
+    return any("/" + name + "/" in path for name in FORBIDDEN)
 
 
 def git(repo: Path, *args: str, check: bool = True) -> str:
@@ -89,7 +96,7 @@ def copy(pairs, repo: Path) -> list:
         src = ROOT / source
         if not src.exists():
             sys.exit("配付するものがまだありません（未作成）：%s" % source)
-        if any(part in FORBIDDEN for part in Path(source).parts) or any(src.rglob("application-local.yml")):
+        if is_forbidden(source) or any(src.rglob("application-local.yml")):
             sys.exit("学習者に届けてはいけないものが含まれています：%s" % source)
         dst = repo / destination
         if src.is_dir():
@@ -153,6 +160,45 @@ PR を自分でマージしたら、学習者に「develop を pull してから
 """ % (repo, repo, branch, branch, spec["title"], chapter, spec["start"]))
 
 
+def deliver_bugs(repo: Path, numbers: list) -> None:
+    """Ch9 の不具合のブランチ（bugs/NN）を作る。
+
+    Ch8 を終えた時点の標準の版（模範解答を重ねたもの）に、bugs/NN-*/bug.patch を当てたものを、app/ として入れる。
+    学習者ごとにコードが違っても、全員が同じ「同僚が書いたコード」で調べられるようにするため、app/ は丸ごと入れ替える。
+    ブランチ名には番号だけを付ける（原因が分かる名前にしない）。develop には絶対にマージしない（学習者のコードが消えるため）。
+    """
+    check_learner_repo(repo)
+    subprocess.run([sys.executable, str(ROOT / "tools/make-learner-version/make.py")], check=True)
+    base = ROOT / "dist/learner-app/CH8"
+    targets = []
+    for number in numbers:
+        found = sorted((ROOT / "bugs").glob(number + "-*"))
+        if len(found) != 1:
+            sys.exit("不具合が見つかりません：%s（bugs/ のフォルダ名の先頭の番号を指定する）" % number)
+        targets.append((number, found[0]))
+    git(repo, "fetch", "-q", "origin")
+    created = []
+    for number, folder in targets:
+        branch = "bugs/" + number
+        if git(repo, "branch", "--list", branch) or git(repo, "ls-remote", "--heads", "origin", branch):
+            sys.exit("ブランチ %s はすでにあります。配付済みでないか確かめてください。" % branch)
+        git(repo, "switch", "-q", "-c", branch, "origin/develop")
+        git(repo, "rm", "-r", "-q", "app")
+        shutil.copytree(base, repo / "app")
+        git(repo, "apply", "--directory=app", str(folder / "bug.patch"))
+        git(repo, "add", "-A", "app")
+        git(repo, "commit", "-q", "-m", "Ch9 障害調査 %s の環境" % number)
+        git(repo, "switch", "-q", "develop")
+        created.append(branch)
+    print("作成：" + "、".join(created))
+    print("""
+準備ができました。次のコマンドで送ってください（develop にはマージしません）：
+
+  cd %s
+  git push -u origin %s
+""" % (repo, " ".join(created)))
+
+
 def show_list() -> None:
     print("初回（10/14）：")
     for source, destination in INIT:
@@ -167,6 +213,8 @@ def show_list() -> None:
 def main() -> None:
     if len(sys.argv) == 2 and sys.argv[1] == "list":
         show_list()
+    elif len(sys.argv) >= 4 and sys.argv[1] == "bugs":
+        deliver_bugs(Path(sys.argv[2]).resolve(), sys.argv[3:])
     elif len(sys.argv) == 3 and sys.argv[1] == "init":
         deliver_init(Path(sys.argv[2]).resolve())
     elif len(sys.argv) == 3:

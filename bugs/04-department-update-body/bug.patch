@@ -1,0 +1,13 @@
+diff --git a/src/main/java/com/example/shinsei/controller/DepartmentController.java b/src/main/java/com/example/shinsei/controller/DepartmentController.java
+index 5fa1e86..b1c4e20 100644
+--- a/src/main/java/com/example/shinsei/controller/DepartmentController.java
++++ b/src/main/java/com/example/shinsei/controller/DepartmentController.java
+@@ -43,7 +43,7 @@ public class DepartmentController {
+ 
+     // 更新も POST で受け付ける（全体設計 §15.4。PUT は使わない）
+     @PostMapping("/{id}/update")
+-    public DepartmentResponse update(@PathVariable Long id, @Valid @RequestBody DepartmentForm form) {
++    public DepartmentResponse update(@PathVariable Long id, @Valid DepartmentForm form) {
+         return departmentService.update(id, form);
+     }
+ 

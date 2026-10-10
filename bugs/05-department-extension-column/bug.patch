@@ -1,0 +1,37 @@
+diff --git a/src/main/java/com/example/shinsei/entity/Department.java b/src/main/java/com/example/shinsei/entity/Department.java
+index 49f0d63..4c96b33 100644
+--- a/src/main/java/com/example/shinsei/entity/Department.java
++++ b/src/main/java/com/example/shinsei/entity/Department.java
+@@ -18,7 +18,7 @@ public class Department {
+ 
+     private String name;
+ 
+-    private String extension;
++    private String extensionNo;
+ 
+     // JPA がインスタンスを作るために使う。アプリのコードからは使わない
+     protected Department() {
+@@ -27,13 +27,13 @@ public class Department {
+     public Department(String code, String name, String extension) {
+         this.code = code;
+         this.name = name;
+-        this.extension = extension;
++        this.extensionNo = extension;
+     }
+ 
+     public void update(String code, String name, String extension) {
+         this.code = code;
+         this.name = name;
+-        this.extension = extension;
++        this.extensionNo = extension;
+     }
+ 
+     public Long getId() {
+@@ -49,6 +49,6 @@ public class Department {
+     }
+ 
+     public String getExtension() {
+-        return extension;
++        return extensionNo;
+     }
+ }

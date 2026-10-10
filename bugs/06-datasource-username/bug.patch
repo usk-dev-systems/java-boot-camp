@@ -1,0 +1,13 @@
+diff --git a/src/main/resources/application.yml b/src/main/resources/application.yml
+index 364185e..dc92424 100644
+--- a/src/main/resources/application.yml
++++ b/src/main/resources/application.yml
+@@ -6,7 +6,7 @@ spring:
+     import: optional:file:./application-local.yml
+   datasource:
+     url: jdbc:mysql://localhost:3306/shinsei
+-    username: bootcamp
++    username: shinsei
+   sql:
+     init:
+       # 起動のたびに schema.sql と data.sql を実行して、データを初期状態に戻す

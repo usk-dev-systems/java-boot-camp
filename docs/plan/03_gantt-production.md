@@ -5,6 +5,24 @@
 - 体制：Claude が制作し、オーナーが確認してから配付する
 - 原則：学習者がその章を始める **3〜5営業日前までにオーナーの確認を終える**。Ch0・Ch1 は学習開始まで時間がないため、この原則の例外として直前（10/14）の確認になる
 
+## 進み具合（2026-10-10 時点）
+
+**P1〜P17 の制作物は、すべて作成済み**（オーナーの確認待ち）。予定より大きく前倒しになったため、上の「原則」の確認の時期は、オーナーの都合に合わせて早めてよい。
+
+| 工程 | 状態 | 主な置き場所 |
+|---|---|---|
+| P1〜P3 | 作成済み | `docs/materials/rules`、`ch00-git-setup`、`ch01-java-basics`、`learner-template/` |
+| P4・P7 | 作成済み | `docs/materials/ch02-java-oop`、`ch03-sql` |
+| P5・P6・P8・P9 | 作成済み | `docs/app-spec/`、`app-complete/`（テスト 67件） |
+| P10〜P14 | 作成済み | `docs/materials/ch04-http`〜`ch08-testing`、付録A〜D、`answers/ch04`〜`ch08` |
+| P11（学習者版の生成） | 作成済み | `tools/make-learner-version/`（S5・S7-delta・CH8） |
+| P15 | 作成済み（13本） | `bugs/`、`docs/materials/ch09-debugging` |
+| P16 | 作成済み | `docs/materials/ch10-integration`（仕様書の抜粋・Issue 11件）、`answers/ch10` |
+| P17 | 作成済み | `docs/instructor/`（各章のレビュー観点・よくある誤答、配付の手順書） |
+| P18 | 学習期間中に行う | — |
+
+制作の途中で決めたこと（S5 の配付を Ch4 に前倒し、R-18 を Ch10 に、Ch9 の不具合の作り替え など）は、全体設計の決定事項ログにある。
+
 ## 凡例
 
 | 表示 | 意味 |

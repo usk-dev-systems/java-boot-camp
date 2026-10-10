@@ -7,3 +7,6 @@ target/
 # 各自の DB パスワードなどを書く設定ファイル（Git に入れない）
 application-local.yml
 application-local.properties
+
+# Python のキャッシュ（実行のたびに作られる）
+__pycache__/

@@ -137,7 +137,7 @@ spring:
 | 段階 | 配付する日 | 完成版から取り除いておくもの |
 |---|---|---|
 | S5（Ch4 の配付で届ける。Ch4 は外から観察するだけで、中身を読むのは Ch5 から） | 11/16 | （pom.xml の Security の starter を `spring-security-crypto` に置き換える）部署の Service・Controller・DTO、申請種別のすべて、申請と承認履歴のすべて（entity・repository・service・controller・dto）、経費集計、認証（security・config の SecurityConfig・AuthController）、Security の依存、`GlobalExceptionHandler` の `AccessDeniedException` の扱い（Security のクラスを使うため。Ch7 で足す）、F02 の検索、F03 の形式チェック、F06 のページング、`departments.extension` のカラム、Employee 以外のテスト |
-| S7（Ch7 の開始） | 12/3 | 配付 PR で **追加** する：Security の依存（pom.xml）、`LoginUser`・`LoginUserDetailsService`・`JsonAuthenticationHandlers`（読む部品として）。学習者は `SecurityConfig`・`AuthController`・`GlobalExceptionHandler` の 403 の扱いを書く。取り込んだ直後は画面も API もすべて 401 になる（SecurityConfig がまだないため） |
+| S7（Ch7 の開始） | 12/3 | 配付 PR で **追加** する：Security の依存（pom.xml）、`LoginUser`・`LoginUserDetailsService`・`JsonAuthenticationHandlers`（読む部品として）。学習者は `SecurityConfig`・`AuthController`・`GlobalExceptionHandler` の 403 の扱いを書く。取り込んだ直後は画面を開くと Spring Security の標準のログイン画面に移り、API は 401 になる（SecurityConfig がまだないため） |
 | S10（Ch10 の開始） | 12/17 | 配付 PR で **追加** する：Ch10 の Issue 一式（`docs/` と GitHub の Issue） |
 
 - `schema.sql`・`data.sql` は S5 から **全テーブル分** を配付する（`extension` のカラムを除く）。Ch3 で全テーブルの SQL を練習済みなので、アプリにテーブルがあっても混乱しない

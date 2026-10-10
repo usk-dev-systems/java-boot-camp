@@ -116,7 +116,7 @@
 
 | 日付 | 章 | 内容 | 優先度 | Git | 課題・成果物 |
 |---|---|---|---|---|---|
-| 12/7（月） | Ch7→Ch8 | 午前：CSRF の仕組み、メソッド単位の権限制御（Ch7 終了）。午後：**既存のテストを読む**（社員 Service のテスト）、JUnit 5、@Test、アサーション | 必／推（CSRF・メソッド単位） | — | 社員テストを読み、何を確かめているかを書く |
+| 12/7（月） | Ch7→Ch8 | 午前：Ch7 の仕上げ（終わっていない課題、CSRF の復習。CSRF の本文は 12/4 で扱う）。午後：**既存のテストを読む**（社員 Service のテスト）、JUnit 5、@Test、アサーション | 必 | — | 社員テストを読み、何を確かめているかを書く |
 | 12/8（火） | Ch8 | 正常系・異常系、assertThrows、`mvnw test` の結果の読み方 | 必 | `git log -p`、`git blame` | 部署 Service の正常系・異常系テスト |
 | 12/9（水） | Ch8 | Mockito：@Mock、@InjectMocks、when、verify。依存オブジェクトを Mock にする理由 | 必 | — | 申請種別 Service のテスト |
 | 12/10（木） | Ch8 | Controller 周辺のテスト（MockMvc）、@ParameterizedTest | 推 | — | 部署 Controller のテスト |

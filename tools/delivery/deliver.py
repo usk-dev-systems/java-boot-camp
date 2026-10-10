@@ -12,8 +12,10 @@ GitHub への push と Pull Request の作成は、外部への送信なので�
     python3 tools/delivery/deliver.py ch02  <学習者用リポジトリの clone のパス>   # 2回目以降（章ごと）
     python3 tools/delivery/deliver.py list                                       # 章ごとの配付物の一覧
     python3 tools/delivery/deliver.py bugs  <学習者用リポジトリの clone のパス> 01 02 …  # Ch9 の不具合のブランチ
+    python3 tools/delivery/deliver.py issues <学習者用リポジトリの clone のパス>         # Ch10 の Issue の本文と登録コマンド
 """
 
+import re
 import shutil
 import subprocess
 import sys
@@ -199,6 +201,35 @@ def deliver_bugs(repo: Path, numbers: list) -> None:
 """ % (repo, " ".join(created)))
 
 
+def prepare_issues(repo: Path) -> None:
+    """Ch10 の Issue の本文を dist/ch10-issues/ に作り、GitHub に登録するコマンドを表示する（登録は講師が行う）。
+
+    Issue の本文のリンク（../spec.md など）は、GitHub の Issue の画面では相対のままだと開けないので、
+    学習者のリポジトリの develop の、配付先（docs/ch10-integration/）を指す URL に書き換える。
+    """
+    url = git(repo, "remote", "get-url", "origin")
+    match = re.search(r"github\.com[:/]([^/]+)/([^/]+?)(?:\.git)?$", url)
+    if not match:
+        sys.exit("origin が GitHub のリポジトリではありません：%s" % url)
+    owner, name = match.groups()
+    base = "https://github.com/%s/%s/blob/develop/docs/ch10-integration/" % (owner, name)
+    source = ROOT / "docs/materials/ch10-integration/issues"
+    out = ROOT / "dist/ch10-issues"
+    out.mkdir(parents=True, exist_ok=True)
+    commands = []
+    for file in sorted(source.glob("[0-9][0-9]-*.md")):
+        lines = file.read_text(encoding="utf-8").splitlines()
+        title = lines[0].lstrip("# ").strip()
+        body = "\n".join(lines[1:]).strip() + "\n"
+        body = re.sub(r"\]\(\.\./([^)]+)\)", lambda m: "](" + base + m.group(1) + ")", body)
+        body = re.sub(r"\]\((?!https?://)([^)]+\.md[^)]*)\)", lambda m: "](" + base + "issues/" + m.group(1) + ")", body)
+        (out / file.name).write_text(body, encoding="utf-8")
+        commands.append('gh issue create --repo %s/%s --title "%s" --body-file %s' % (owner, name, title, out / file.name))
+    print("本文を作りました：%s（%d 件）" % (out, len(commands)))
+    print("\n内容を確かめてから、上から順に実行してください（番号の順に登録すると、教材の #1〜#11 と同じ順になります）：\n")
+    print("\n".join("  " + c for c in commands))
+
+
 def show_list() -> None:
     print("初回（10/14）：")
     for source, destination in INIT:
@@ -215,6 +246,8 @@ def main() -> None:
         show_list()
     elif len(sys.argv) >= 4 and sys.argv[1] == "bugs":
         deliver_bugs(Path(sys.argv[2]).resolve(), sys.argv[3:])
+    elif len(sys.argv) == 3 and sys.argv[1] == "issues":
+        prepare_issues(Path(sys.argv[2]).resolve())
     elif len(sys.argv) == 3 and sys.argv[1] == "init":
         deliver_init(Path(sys.argv[2]).resolve())
     elif len(sys.argv) == 3:

@@ -1,0 +1,13 @@
+diff --git a/src/main/java/com/example/shinsei/controller/DepartmentController.java b/src/main/java/com/example/shinsei/controller/DepartmentController.java
+index 5fa1e86..705fd5e 100644
+--- a/src/main/java/com/example/shinsei/controller/DepartmentController.java
++++ b/src/main/java/com/example/shinsei/controller/DepartmentController.java
+@@ -37,7 +37,7 @@ public class DepartmentController {
+ 
+     @PostMapping
+     @ResponseStatus(HttpStatus.CREATED)
+-    public DepartmentResponse create(@Valid @RequestBody DepartmentForm form) {
++    public DepartmentResponse create(@RequestBody DepartmentForm form) {
+         return departmentService.create(form);
+     }
+ 

@@ -145,26 +145,17 @@ spring:
 - フロントエンドは S5 から全画面を配付する
 - 学習者版は `tools/make-learner-version/make.py` で作る（[説明](../../tools/make-learner-version/README.md)）。S5 で差し替えるファイル：`EmployeeRepository`・`EmployeeService`・`EmployeeController`（名前検索とページングなし）、`EmployeeForm`（形式チェックなし）、`Department`（内線番号なし）、`DepartmentRepository`（メソッドなし）、`GlobalExceptionHandler`（403 の扱いなし）、`pom.xml`（`spring-security-crypto`）、社員のテスト2本
 
-## 9. Ch9 の不具合シナリオの候補（P15 で作る）
+## 9. Ch9 の不具合シナリオ（P15 で作成済み）
 
-完成版（Ch8 終了時点の状態）に差分（patch）を当てて作る。必須10本、推奨・発展3本程度。
+Ch8 を終えた時点の標準の版（`dist/learner-app/CH8`）に差分（patch）を当てて作る。13本（必須10・推奨2・発展1）。一覧・原因・修正は [bugs/README.md](../../bugs/README.md)、学習者向けの報告は [incidents.md](../materials/ch09-debugging/incidents.md)。
 
-| # | 不具合 | 症状 | 調べる手がかり | 区分 |
-|---|---|---|---|---|
-| B01 | 部署が見つからないときに null をそのまま使う | 存在しない部署 ID で社員登録すると 500 | ログの NullPointerException、スタックトレースの自分のコードの行 | 必須 |
-| B02 | Controller の引数に `@Valid` がない | 空の部署名で登録できてしまう、または DB の NOT NULL 違反で 500 | 400 になるはずが 500。ログの SQL エラー | 必須 |
-| B03 | `@GetMapping` のパスの打ち間違い | 部署一覧が 404 | 画面の「まだ実装されていません」、パスの見比べ | 必須 |
-| B04 | `@RequestBody` の付け忘れ | 登録した部署の値がすべて null | Debugger で Form の中身を見る | 必須 |
-| B05 | Entity のカラム名と schema.sql の食い違い | 起動しない | 起動時のログの `Schema-validation: missing column` | 必須 |
-| B06 | application-local.yml のパスワード違い | 起動しない | `Access denied for user 'bootcamp'` | 必須 |
-| B07 | Service に `@Service` がない | 起動しない | `required a bean of type '...DepartmentService' that could not be found` | 必須 |
-| B08 | application.yml のインデントのずれ | 起動しない、または設定が効かない | YAML のエラー、設定値のログ | 必須 |
-| B09 | Repository のメソッド名の打ち間違い（派生クエリ） | 起動しない | `No property 'nmae' found for type 'Employee'` | 必須 |
-| B10 | 文字列の比較に `==` を使う（例：申請種別のコードで金額の要否を判定する処理を、`requestType.getCode() == "EXPENSE"` と書く） | 経費の申請で、金額がなくても受け付けてしまう | テストの失敗、Debugger で比較の結果を見る（Ch1 の equals の復習） | 必須 |
-| B11 | `@Transactional` がなく、状態の更新と履歴の追加の片方だけが保存される | 履歴だけ増えて状態が変わらない | DB を直接見る | 推奨 |
-| B12 | JSON の日付の形式違い | 申請で 400 | レスポンスの message、ログの `JsonParseException` 系 | 推奨 |
-| B13 | Security の URL 制限の順番の誤り | ADMIN なのにマスタを更新すると 403 | 403 の原因の切り分け | 発展 |
+当初の候補（B01〜B13）から、次の4本を変えた（2026-10-10）。
+
+| 候補 | 変えた理由 | 作ったもの |
+|---|---|---|
+| B06 application-local.yml のパスワード違い | application-local.yml は Git の対象外で、ブランチで配付できない | 障害 06：application.yml のユーザー名の誤り |
+| B10 申請種別のコードの `==` 比較 | 申請は Ch10 の機能で、Ch8 の時点のコードにない（先に見せると Ch10 の答えになる） | 障害 10：部署の更新の、部署コードの `!=` 比較 |
+| B11 申請の状態と履歴のトランザクション | 同上 | 障害 11：部署の更新の `@Transactional` の付け忘れ |
+| B12 申請の日付の形式 | 同上 | 障害 12：社員の入社日の `@JsonFormat` |
 
 > B10 は当初「部署 ID（Long）を `==` で比べる」としていたが、Java は -128〜127 の Long を同じオブジェクトとして使い回すため、ID の小さいサンプルデータでは不具合が再現しない（2026-10-09、P9 のテストで判明）。そのため文字列の比較に差し替えた。「小さい値ではたまたま動く」こと自体は、Ch9 の講師の補足として話してよい。
-
-> 表の「調べる手がかり」に書いたエラーメッセージは目安。Spring Boot・Hibernate・Jackson の版によって文面が変わるため、P15 で実際に再現して確定する。

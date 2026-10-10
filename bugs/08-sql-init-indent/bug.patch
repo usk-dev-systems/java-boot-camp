@@ -1,0 +1,15 @@
+diff --git a/src/main/resources/application.yml b/src/main/resources/application.yml
+index 364185e..6e7231e 100644
+--- a/src/main/resources/application.yml
++++ b/src/main/resources/application.yml
+@@ -9,8 +9,8 @@ spring:
+     username: bootcamp
+   sql:
+     init:
+-      # 起動のたびに schema.sql と data.sql を実行して、データを初期状態に戻す
+-      mode: always
++    # 起動のたびに schema.sql と data.sql を実行して、データを初期状態に戻す
++    mode: always
+   jpa:
+     hibernate:
+       # テーブルは schema.sql で作る。JPA には作らせず、Entity とテーブルが合っているかだけ確かめる

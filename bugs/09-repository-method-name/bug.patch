@@ -1,0 +1,26 @@
+diff --git a/src/main/java/com/example/shinsei/repository/EmployeeRepository.java b/src/main/java/com/example/shinsei/repository/EmployeeRepository.java
+index 1742ce5..24c503a 100644
+--- a/src/main/java/com/example/shinsei/repository/EmployeeRepository.java
++++ b/src/main/java/com/example/shinsei/repository/EmployeeRepository.java
+@@ -11,7 +11,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
+ 
+     // 一覧で部署名も表示するため、部署を一緒に取得する（社員ごとに部署を取りに行く「N+1」を避ける）
+     @EntityGraph(attributePaths = "department")
+-    Page<Employee> findByNameContainingOrderByEmployeeCodeAsc(String name, Pageable pageable);
++    Page<Employee> findByNmaeContainingOrderByEmployeeCodeAsc(String name, Pageable pageable);
+ 
+     @EntityGraph(attributePaths = "department")
+     Optional<Employee> findWithDepartmentById(Long id);
+diff --git a/src/main/java/com/example/shinsei/service/EmployeeService.java b/src/main/java/com/example/shinsei/service/EmployeeService.java
+index b0ecabd..af3a5fe 100644
+--- a/src/main/java/com/example/shinsei/service/EmployeeService.java
++++ b/src/main/java/com/example/shinsei/service/EmployeeService.java
+@@ -35,7 +35,7 @@ public class EmployeeService {
+ 
+     // 名前の部分一致で検索し、社員番号順に1ページ分を返す（F02・F06）
+     public PageResponse<EmployeeResponse> findAll(String name, Pageable pageable) {
+-        return PageResponse.of(employeeRepository.findByNameContainingOrderByEmployeeCodeAsc(name, pageable),
++        return PageResponse.of(employeeRepository.findByNmaeContainingOrderByEmployeeCodeAsc(name, pageable),
+                 EmployeeResponse::from);
+     }
+ 

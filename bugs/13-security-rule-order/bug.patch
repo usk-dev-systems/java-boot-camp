@@ -1,0 +1,13 @@
+diff --git a/src/main/java/com/example/shinsei/config/SecurityConfig.java b/src/main/java/com/example/shinsei/config/SecurityConfig.java
+index 72e18ef..2c7b62a 100644
+--- a/src/main/java/com/example/shinsei/config/SecurityConfig.java
++++ b/src/main/java/com/example/shinsei/config/SecurityConfig.java
+@@ -16,6 +16,8 @@ public class SecurityConfig {
+                 // URL ごとの制限（04-business-rules.md R-51・R-52）。上から順に調べ、最初に当てはまったものが使われる
+                 .authorizeHttpRequests(auth -> auth
+                         .requestMatchers("/", "/*.html", "/css/**", "/js/**", "/favicon.ico", "/error").permitAll()
++                        // 一般社員と上長も、部署の一覧を見られるようにする
++                        .requestMatchers("/api/departments/**").hasAnyRole("EMPLOYEE", "MANAGER")
+                         .requestMatchers(HttpMethod.POST, "/api/employees", "/api/departments", "/api/departments/**",
+                                 "/api/request-types", "/api/request-types/**").hasRole("ADMIN")
+                         .requestMatchers(HttpMethod.DELETE, "/api/departments/**", "/api/request-types/**").hasRole("ADMIN")

@@ -1,0 +1,15 @@
+diff --git a/src/main/java/com/example/shinsei/service/EmployeeService.java b/src/main/java/com/example/shinsei/service/EmployeeService.java
+index b0ecabd..775c0cf 100644
+--- a/src/main/java/com/example/shinsei/service/EmployeeService.java
++++ b/src/main/java/com/example/shinsei/service/EmployeeService.java
+@@ -54,8 +54,8 @@ public class EmployeeService {
+         if (employeeRepository.existsByEmail(form.getEmail())) {
+             throw new ConflictException("メールアドレス " + form.getEmail() + " はすでに使われています");
+         }
+-        Department department = departmentRepository.findById(form.getDepartmentId())
+-                .orElseThrow(() -> new ResourceNotFoundException("部署（ID: " + form.getDepartmentId() + "）が見つかりません"));
++        Department department = departmentRepository.findById(form.getDepartmentId()).orElse(null);
++        log.debug("登録する社員の部署: {}", department.getName());
+ 
+         Employee employee = new Employee(form.getEmployeeCode(), form.getName(), form.getEmail(),
+                 passwordEncoder.encode(form.getPassword()), form.getRole(), department, form.getHiredOn());

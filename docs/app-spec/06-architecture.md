@@ -137,12 +137,13 @@ spring:
 | 段階 | 配付する日 | 完成版から取り除いておくもの |
 |---|---|---|
 | S5（Ch5 の開始） | 11/17 | （pom.xml の Security の starter を `spring-security-crypto` に置き換える）部署の Service・Controller・DTO、申請種別のすべて、申請と承認履歴のすべて（entity・repository・service・controller・dto）、経費集計、認証（security・config の SecurityConfig・AuthController）、Security の依存、`GlobalExceptionHandler` の `AccessDeniedException` の扱い（Security のクラスを使うため。Ch7 で足す）、F02 の検索、F03 の形式チェック、F06 のページング、`departments.extension` のカラム、Employee 以外のテスト |
-| S7（Ch7 の開始） | 12/3 | 配付 PR で **追加** する：Security の依存、`LoginUser`・`LoginUserDetailsService`（読む部品として） |
+| S7（Ch7 の開始） | 12/3 | 配付 PR で **追加** する：Security の依存（pom.xml）、`LoginUser`・`LoginUserDetailsService`・`JsonAuthenticationHandlers`（読む部品として）。学習者は `SecurityConfig`・`AuthController`・`GlobalExceptionHandler` の 403 の扱いを書く。取り込んだ直後は画面も API もすべて 401 になる（SecurityConfig がまだないため） |
 | S10（Ch10 の開始） | 12/17 | 配付 PR で **追加** する：Ch10 の Issue 一式（`docs/` と GitHub の Issue） |
 
 - `schema.sql`・`data.sql` は S5 から **全テーブル分** を配付する（`extension` のカラムを除く）。Ch3 で全テーブルの SQL を練習済みなので、アプリにテーブルがあっても混乱しない
 - 申請の Entity がない状態でも、`ddl-auto: validate` は「Entity があるテーブル」しか確かめないので起動できる
 - フロントエンドは S5 から全画面を配付する
+- 学習者版は `tools/make-learner-version/make.py` で作る（[説明](../../tools/make-learner-version/README.md)）。S5 で差し替えるファイル：`EmployeeRepository`・`EmployeeService`・`EmployeeController`（名前検索とページングなし）、`EmployeeForm`（形式チェックなし）、`Department`（内線番号なし）、`DepartmentRepository`（メソッドなし）、`GlobalExceptionHandler`（403 の扱いなし）、`pom.xml`（`spring-security-crypto`）、社員のテスト2本
 
 ## 9. Ch9 の不具合シナリオの候補（P15 で作る）
 

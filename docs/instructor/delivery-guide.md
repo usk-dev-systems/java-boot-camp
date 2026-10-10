@@ -74,7 +74,7 @@ git push -u origin main
 | Ch2 | 10/23（金）の週次レビューの後 | 教材 | `docs/ch02-java-oop/` |
 | Ch3 | 11/6（金）の週次レビューの後 | 教材 | `docs/ch03-sql/` |
 | Ch4 | 11/13（金）の週次レビューの後 | 教材、**学習者版のアプリ（S5）** | `docs/ch04-http/`、`app/` |
-| Ch5 | 11/16（月）〜11/17（火）午前のうち（学習者が Ch4 をしている間） | 教材 | `docs/ch05-spring-boot/` |
+| Ch5 | 11/16（月）〜11/17（火）午前のうち（学習者が Ch4 をしている間） | 教材、付録A、共通ルール（Ch5 からの Git のルール） | `docs/ch05-spring-boot/`、`docs/appendix/`、`docs/rules/` |
 | Ch6 | 11/24（火） | 教材 | `docs/ch06-crud/` |
 | Ch7 | 12/2（水） | 教材、**認証の部品と pom.xml（S7 の追加分）** | `docs/ch07-security/`、`app/` |
 | Ch8 | 12/4（金）の週次レビューの後 | 教材 | `docs/ch08-testing/` |

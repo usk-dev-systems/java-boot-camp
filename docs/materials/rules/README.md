@@ -8,7 +8,7 @@
 | [ai-usage.md](ai-usage.md) | 生成 AI の使い方（聞いてよいこと・いけないこと） | Ch1 の前 |
 | [self-investigation.md](self-investigation.md) | 困ったときの調べ方と、質問の仕方 | Ch1 の前。止まったときに毎回 |
 | [definition-of-done.md](definition-of-done.md) | 課題が「完了」といえる条件 | Ch1 の前。課題を出す前に毎回 |
-| [git-workflow.md](git-workflow.md) | Git の使い方のルール | Ch1 の前（Ch5 で追記します） |
+| [git-workflow.md](git-workflow.md) | Git の使い方のルール | Ch1 の前に「Ch1〜Ch4 のルール」、Ch5 の初日に「Ch5 からのルール」 |
 | [review-process.md](review-process.md) | 週次レビューの進め方 | 最初の金曜（10/23）の前 |
 | [templates/](templates/) | 日報・質問・週の振り返りのテンプレート | 毎日 |
 

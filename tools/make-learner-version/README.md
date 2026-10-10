@@ -8,8 +8,9 @@ python3 tools/make-learner-version/make.py
 
 | 出力 | 中身 | 配付のしかた |
 |---|---|---|
-| `dist/learner-app/S5/` | Ch5 の開始時点のアプリ一式（社員の機能だけ完成。部署の Entity と Repository あり） | Ch5 の配付 PR で、学習者のリポジトリの `app/` として追加する |
+| `dist/learner-app/S5/` | Ch5 の開始時点のアプリ一式（社員の機能だけ完成。部署の Entity と Repository あり） | **Ch4** の配付 PR で、学習者のリポジトリの `app/` として追加する（Ch4 で外から観察し、Ch5 から中身を読む） |
 | `dist/learner-app/S7-delta/` | Ch7 で追加する分（pom.xml と認証の部品3つ） | Ch7 の配付 PR で、学習者の `app/` に上書き・追加する |
+| `dist/learner-app/CH8/` | Ch8 を終えた時点の標準の版（S5 に Ch5〜Ch8 の模範解答と S7-delta を重ねたもの。テスト 38件） | そのままは配付しない。Ch9 の不具合のブランチの土台（`deliver.py bugs` が使う） |
 
 `dist/` は Git に記録しません（いつでも作り直せるため）。
 

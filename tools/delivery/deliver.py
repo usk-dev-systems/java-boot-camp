@@ -39,8 +39,11 @@ CHAPTERS = {
     "ch04": {"title": "Ch4 Web / HTTP / REST", "start": "11/16", "needs_learner_app": True, "files": [
         ("docs/materials/ch04-http", "docs/ch04-http"),
         ("dist/learner-app/S5", "app")]},
+    # 共通ルールは初回にも届けているが、Ch5 で Git の流れが変わるため、最新の内容を届け直す
     "ch05": {"title": "Ch5 Spring Boot 基礎", "start": "11/17", "files": [
-        ("docs/materials/ch05-spring-boot", "docs/ch05-spring-boot")]},
+        ("docs/materials/ch05-spring-boot", "docs/ch05-spring-boot"),
+        ("docs/materials/rules", "docs/rules"),
+        ("docs/materials/appendix", "docs/appendix")]},
     "ch06": {"title": "Ch6 Spring Boot CRUD", "start": "11/26", "files": [
         ("docs/materials/ch06-crud", "docs/ch06-crud")]},
     "ch07": {"title": "Ch7 Spring Security", "start": "12/3", "needs_learner_app": True, "files": [

@@ -56,6 +56,7 @@ CHAPTERS = {
          "app/src/main/java/com/example/shinsei/repository/DepartmentRepository.java")]},
     "ch07": {"title": "Ch7 Spring Security", "start": "12/3", "needs_learner_app": True, "files": [
         ("docs/materials/ch07-security", "docs/ch07-security"),
+        ("docs/materials/appendix", "docs/appendix"),
         ("dist/learner-app/S7-delta", "app")]},
     "ch08": {"title": "Ch8 JUnit / Mockito", "start": "12/7", "files": [
         ("docs/materials/ch08-testing", "docs/ch08-testing")]},

@@ -76,6 +76,7 @@ git push -u origin main
 | Ch4 | 11/13（金）の週次レビューの後 | 教材、**学習者版のアプリ（S5）** | `docs/ch04-http/`、`app/` |
 | Ch5 | 11/16（月）〜11/17（火）午前のうち（学習者が Ch4 をしている間） | 教材、付録A、共通ルール（Ch5 からの Git のルール） | `docs/ch05-spring-boot/`、`docs/appendix/`、`docs/rules/` |
 | Ch6 | 11/24（火） | 教材 | `docs/ch06-crud/` |
+| Ch6 の conflict の演習（`ch06-conflict`） | 11/26（木）、学習者が ch06-01 の PR を出した後、マージする前 | `DepartmentRepository.java`（学習者と同じ場所を変えたもの） | `app/` |
 | Ch7 | 12/2（水） | 教材、**認証の部品と pom.xml（S7 の追加分）** | `docs/ch07-security/`、`app/` |
 | Ch8 | 12/4（金）の週次レビューの後 | 教材 | `docs/ch08-testing/` |
 | Ch9 | 12/11（金）の週次レビューの後 | 教材（不具合のブランチの配り方は Ch9 の講師ガイドで別に定める） | `docs/ch09-debugging/` |
@@ -130,6 +131,7 @@ gh pr create --base develop --head delivery/ch02 --title "教材 Ch2 Java オブ
 - **アプリ（S5）は Ch4 で届けます。** Ch4 でアプリを起動し、画面と API の通信を観察するためです（中身を読むのは Ch5 から）。Ch4 の配付の前に、スクリプトが自動で `tools/make-learner-version/make.py` を実行して、最新の学習者版（S5）を作ります
 - Ch5 の教材は、学習者が 11/17 午後の「初めての PR」で Ch1〜Ch4 のブランチを develop に取り込んだ後に pull して受け取ります。それまでに配付の PR をマージしておきます
 - **Ch7 の配付（S7 の追加分）は、学習者がすでに書いたコードに重ねます。** 上書きされるのは `pom.xml` だけで、認証の部品3つは新しいファイルです。学習者が `pom.xml` を自分で変えていた場合は conflict になるので、PR の画面で確かめてから学習者に伝えます
+- **Ch6 の conflict の演習** は、学習者の PR と同じファイルを変えるための配付です。出す時期を間違えると conflict が起きません。手順は [Ch6 の講師ガイド](ch06-review.md#conflict-の演習の流れ) にあります
 - Ch7 の配付を取り込んだ直後は、画面も API もすべて 401 になります（SecurityConfig を学習者がまだ書いていないため）。これは想定どおりで、Ch7 の出発点です。学習者に「最初は全部締め出されます」と伝えておきます
 
 ## 6. やってはいけないこと

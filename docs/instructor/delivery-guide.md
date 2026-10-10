@@ -81,7 +81,7 @@ git push -u origin main
 | Ch8 | 12/4（金）の週次レビューの後 | 教材 | `docs/ch08-testing/` |
 | Ch9 | 12/11（金）の週次レビューの後 | 教材 | `docs/ch09-debugging/` |
 | Ch9 の障害のブランチ（`bugs`） | 12/11（金）〜12/13（日）のうち（日ごとに分けてもよい） | `bugs/01`〜`bugs/13` のブランチ（`app/` を丸ごと入れ替えたもの。**develop にマージしない**） | ブランチ |
-| Ch10 | 12/16（水） | 教材と、課題の Issue | `docs/ch10-integration/` |
+| Ch10 | 12/16（水） | 教材（仕様書の抜粋と Issue の本文を含む）。マージした後に、Issue を GitHub に登録する（`deliver.py issues`） | `docs/ch10-integration/`、Issues |
 
 一覧は `python3 tools/delivery/deliver.py list` でも見られます（まだ作っていない章には「未作成」と表示されます）。
 
@@ -132,6 +132,7 @@ gh pr create --base develop --head delivery/ch02 --title "教材 Ch2 Java オブ
 - **アプリ（S5）は Ch4 で届けます。** Ch4 でアプリを起動し、画面と API の通信を観察するためです（中身を読むのは Ch5 から）。Ch4 の配付の前に、スクリプトが自動で `tools/make-learner-version/make.py` を実行して、最新の学習者版（S5）を作ります
 - Ch5 の教材は、学習者が 11/17 午後の「初めての PR」で Ch1〜Ch4 のブランチを develop に取り込んだ後に pull して受け取ります。それまでに配付の PR をマージしておきます
 - **Ch7 の配付（S7 の追加分）は、学習者がすでに書いたコードに重ねます。** 上書きされるのは `pom.xml` だけで、認証の部品3つは新しいファイルです。学習者が `pom.xml` を自分で変えていた場合は conflict になるので、PR の画面で確かめてから学習者に伝えます
+- **Ch10 の Issue** は、`python3 tools/delivery/deliver.py issues <clone>` で本文を作り、表示される `gh issue create` を講師が実行して登録します。手順は [Ch10 の講師ガイド](ch10-review.md#issue-の登録) にあります
 - **Ch9 の障害のブランチ** は、`python3 tools/delivery/deliver.py bugs <clone> 01 02 …` で作ります。PR は作らず、ブランチを push するだけです。手順は [Ch9 の講師ガイド](ch09-review.md#障害のブランチの作り方) にあります
 - **Ch6 の conflict の演習** は、学習者の PR と同じファイルを変えるための配付です。出す時期を間違えると conflict が起きません。手順は [Ch6 の講師ガイド](ch06-review.md#conflict-の演習の流れ) にあります
 - Ch7 の配付を取り込んだ直後は、画面を開くと Spring Security の標準のログイン画面（「Please sign in」）に移り、API は 401 になります（SecurityConfig を学習者がまだ書いていないため）。これは想定どおりで、Ch7 の出発点です。学習者に「最初は全部締め出されます」と伝えておきます

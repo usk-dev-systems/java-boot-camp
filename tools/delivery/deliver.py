@@ -46,6 +46,11 @@ CHAPTERS = {
         ("docs/materials/appendix", "docs/appendix")]},
     "ch06": {"title": "Ch6 Spring Boot CRUD", "start": "11/26", "files": [
         ("docs/materials/ch06-crud", "docs/ch06-crud")]},
+    # conflict の演習（Ch6 の 02）。学習者が ch06-01 の PR を出した後、マージする前に届ける。
+    # 学習者が同じファイルの同じ場所を変えているので、学習者の PR に conflict が起きる
+    "ch06-conflict": {"title": "Ch6 部署の一覧の並び順", "start": "11/26", "files": [
+        ("tools/delivery/ch06-conflict/DepartmentRepository.java",
+         "app/src/main/java/com/example/shinsei/repository/DepartmentRepository.java")]},
     "ch07": {"title": "Ch7 Spring Security", "start": "12/3", "needs_learner_app": True, "files": [
         ("docs/materials/ch07-security", "docs/ch07-security"),
         ("dist/learner-app/S7-delta", "app")]},

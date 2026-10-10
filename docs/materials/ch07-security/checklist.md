@@ -1,0 +1,33 @@
+# Ch7 理解度チェック
+
+人に説明するつもりで、声に出して（またはメモに書いて）答えてみてください。答えられなかったものは、カッコの中の教材に戻ります。
+
+## 仕組み（[01](01-security-basics.md)）
+
+- [ ] 認証と認可の違いと、それぞれ失敗したときのステータスコードを言える
+- [ ] セッション・Cookie・セッション ID の役割を言える
+- [ ] `JSESSIONID` に `HttpOnly` が付いている理由を言える
+- [ ] パスワードをハッシュにして保存する理由と、BCrypt の特徴（ソルト）を言える
+- [ ] Spring Security が、Controller の前でリクエストを確かめていることを説明できる
+- [ ] `LoginUserDetailsService`・`LoginUser`・`JsonAuthenticationHandlers` の役割を言える
+
+## ログイン（[02](02-login-logout.md)）
+
+- [ ] SecurityFilterChain の Bean を作ると、何が変わるかを言える
+- [ ] `permitAll()`・`authenticated()`・`denyAll()` の違いを言える
+- [ ] `/api/login` の Controller がないのにログインできる理由を言える
+- [ ] `@AuthenticationPrincipal` で、ログイン中の社員を受け取れる
+- [ ] 開発者ツールで、`JSESSIONID` と `XSRF-TOKEN` の Cookie を確かめられる
+
+## 権限と CSRF（[03](03-authorization-csrf.md)）
+
+- [ ] `hasRole("ADMIN")` が、`LoginUser` のどのメソッドの結果を見ているかを言える
+- [ ] 決まりの順番が大事な理由を、例を挙げて言える
+- [ ] 画面でボタンを隠すだけでは守れない理由を言える
+- [ ] SecurityConfig で決める権限と、Service で判断する権限の違いを言える
+- [ ] CSRF とは何か、`XSRF-TOKEN` と `X-XSRF-TOKEN` でどう防いでいるかを言える
+- [ ] ロールは正しいのに 403 になるとき、何を疑うかを言える
+
+## Ch8 への準備
+
+- [ ] `EmployeeControllerTest` に `addFilters = false` が付いている理由を、今なら推測できる

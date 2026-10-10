@@ -241,4 +241,4 @@ Spring Boot 4.0 で、starter が細かく分かれ、名前が変わったも�
 | `@Data`・`@Getter` など | Lombok（Ch5 の 06） | 使わない |
 | Entity をそのまま返す Controller | DTO を使わない書き方 | DTO（Response）に詰め替える（Ch5 の 03） |
 | Thymeleaf（`templates/*.html`、`th:text`） | サーバーで HTML を作る方式 | 画面は HTML・JavaScript で、API は JSON を返す |
-| MyBatis（`@Mapper`、SQL を書いた XML） | JPA ではなく SQL を書く方式 | 付録B で読む（配付予定） |
+| MyBatis（`@Mapper`、SQL を書いた XML） | JPA ではなく SQL を書く方式 | [付録B](b-mybatis.md) で読む |

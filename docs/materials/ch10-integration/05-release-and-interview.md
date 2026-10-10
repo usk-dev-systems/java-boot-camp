@@ -120,8 +120,8 @@ develop に集まった11週間の成果を、main に取り込みます。
 
 | 候補 | こんなとき |
 |---|---|
-| [付録A](../appendix/a-older-spring-code.md)・付録B（MyBatis） | 参画先が古い Spring や MyBatis を使っている |
-| PUT・PATCH と REST の流儀（付録C） | 更新に PUT を使う API を作る |
+| [付録A](../appendix/a-older-spring-code.md)・[付録B（MyBatis）](../appendix/b-mybatis.md) | 参画先が古い Spring や MyBatis を使っている |
+| [PUT・PATCH と REST の流儀（付録C）](../appendix/c-put-patch-rest.md) | 更新に PUT を使う API を作る |
 | Docker | 開発環境を Docker で作る現場 |
 | SQL の性能（実行計画、インデックス） | データの多いシステム |
 | フロントエンド（JavaScript、React など） | 画面も担当する |

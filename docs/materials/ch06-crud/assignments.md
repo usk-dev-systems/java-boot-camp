@@ -68,4 +68,4 @@ PR の説明欄に、次を書いてください。
 
 1. **部署の一覧に所属人数を出す**：`DepartmentResponse` に `employeeCount`（所属する社員の数）を足す。`EmployeeRepository` に `countByDepartmentId` を作る方法と、`@Query` で `GROUP BY` を書く方法がある。部署の数だけ SQL が実行されていないか（N+1）を、ログで確かめること
 2. **部署の名前検索**：`GET /api/departments?name=部` で、部署名の部分一致で絞り込めるようにする。`name` がなければ全件（今と同じ）。画面は `name` を送らないので、curl で確かめる。05 の `@Query` で書く方法と、メソッド名で書く方法の両方を試し、PR の説明欄で比べる
-3. **付録B を読む**：MyBatis を使った部署の検索のコードを読み、JPA との違いを `notes/ch06/ch06-07.md` にまとめる（付録B は Ch7 の週末に配付予定）
+3. **付録B を読む**：MyBatis を使った部署の検索のコードを読み、JPA との違いを `notes/ch06/ch06-07.md` にまとめる（付録B は、12/2 の Ch7 の配付で届きます。届いてから取り組む）

@@ -77,7 +77,7 @@ git push -u origin main
 | Ch5 | 11/16（月）〜11/17（火）午前のうち（学習者が Ch4 をしている間） | 教材、付録A、共通ルール（Ch5 からの Git のルール） | `docs/ch05-spring-boot/`、`docs/appendix/`、`docs/rules/` |
 | Ch6 | 11/24（火） | 教材 | `docs/ch06-crud/` |
 | Ch6 の conflict の演習（`ch06-conflict`） | 11/26（木）、学習者が ch06-01 の PR を出した後、マージする前 | `DepartmentRepository.java`（学習者と同じ場所を変えたもの） | `app/` |
-| Ch7 | 12/2（水） | 教材、**認証の部品と pom.xml（S7 の追加分）** | `docs/ch07-security/`、`app/` |
+| Ch7 | 12/2（水） | 教材、**認証の部品と pom.xml（S7 の追加分）**、付録B〜D | `docs/ch07-security/`、`app/`、`docs/appendix/` |
 | Ch8 | 12/4（金）の週次レビューの後 | 教材 | `docs/ch08-testing/` |
 | Ch9 | 12/11（金）の週次レビューの後 | 教材 | `docs/ch09-debugging/` |
 | Ch9 の障害のブランチ（`bugs`） | 12/11（金）〜12/13（日）のうち（日ごとに分けてもよい） | `bugs/01`〜`bugs/13` のブランチ（`app/` を丸ごと入れ替えたもの。**develop にマージしない**） | ブランチ |

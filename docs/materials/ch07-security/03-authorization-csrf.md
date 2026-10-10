@@ -78,7 +78,7 @@ A では、`POST /api/departments` は1行目の `/api/**` に先に当てはま
 | 7 | ログインしない | `GET /api/departments` | `401`・`ログインしてください` |
 | 8 | 鈴木 | 画面の「部署」を開く | 一覧は見られるが、登録の欄と「編集」「削除」のボタンが出ない |
 
-POST と DELETE の curl は、次の形です（ログインの後に `$token` を取り出し直してから）。
+POST と DELETE の curl は、次の形です（ログインの後に `$token` を取り出し直してから）。本文の JSON は、`notes/ch07/department.json` に `{"code":"D05","name":"総務部"}` と書いておきます（Ch4 の 03 と同じく、IntelliJ か VS Code で作る）。
 
 ```powershell
 $token = ((Select-String -Path $jar -Pattern "XSRF-TOKEN").Line -split "`t")[-1]

@@ -5,7 +5,9 @@ Docker コンテナの中で run.sh から実行する前提（markdown と weas
 """
 
 import datetime
+import html as html_lib
 import re
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -13,8 +15,11 @@ import markdown
 from markdown.extensions.toc import slugify_unicode
 from weasyprint import HTML
 
-# コードの欄は、コピーしたコマンドが壊れないよう折り返さない。この文字数を超える行は1行に収まらない
+# コードの欄は、コピーしたコマンドが壊れないよう折り返さない。標準の文字の大きさ（8pt）で1行に収まるのは、この幅（半角の文字数）まで
 MAX_CODE_LINE = 120
+# 長い行がある欄は、1行に収まるよう文字を小さくする。ただし、これより小さくすると読めないので、それでも収まらない行は警告する
+BASE_CODE_PT = 8.0
+MIN_CODE_PT = 4.5
 
 # PDF のフォントには絵文字がないため、意味の分かる文字に置き換える
 EMOJI = {
@@ -52,6 +57,11 @@ a { color: #1f4e79; text-decoration: none; }
 """
 
 
+def display_width(line: str) -> int:
+    # 全角の文字は、半角の2文字分の幅として数える
+    return sum(2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1 for ch in line)
+
+
 def file_id(path: Path) -> str:
     return "file-" + path.stem
 
@@ -66,10 +76,18 @@ def convert(path: Path, known_files: set[str]) -> str:
     )
     html = md.convert(text)
 
-    for block in re.findall(r"^```.*?\n(.*?)^```", text, re.S | re.M):
-        for line in block.splitlines():
-            if len(line) > MAX_CODE_LINE:
-                print(f"警告: {path.name} のコード行が {len(line)} 文字あり、PDF で切れます: {line[:40]}...")
+    def shrink(match: re.Match) -> str:
+        attrs, content = match.group(1), match.group(2)
+        width = max((display_width(line) for line in html_lib.unescape(content).splitlines()), default=0)
+        if width <= MAX_CODE_LINE:
+            return match.group(0)
+        size = BASE_CODE_PT * MAX_CODE_LINE / width
+        if size < MIN_CODE_PT:
+            print(f"警告: {path.name} のコード行が幅 {width} あり、PDF で切れます: {html_lib.unescape(content).strip()[:40]}...")
+            size = MIN_CODE_PT
+        return f'<pre style="font-size: {size:.1f}pt"><code{attrs} style="font-size: {size:.1f}pt">{content}</code></pre>'
+
+    html = re.sub(r"<pre><code([^>]*)>(.*?)</code></pre>", shrink, html, flags=re.S)
 
     # ファイル間のリンクを PDF 内のリンクに直す。PDF に含まれないファイルへのリンクは文字だけ残す
     def relink(match: re.Match) -> str:

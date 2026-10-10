@@ -1,0 +1,170 @@
+"""学習者用リポジトリ（java-bootcamp-learner）に、教材を届ける準備をする。
+
+手順書：docs/instructor/delivery-guide.md
+
+このスクリプトがするのは、講師の PC にある「学習者用リポジトリの clone」の中で、
+配付用のブランチを作り、教材をコピーしてコミットするところまで。
+GitHub への push と Pull Request の作成は、外部への送信なので、内容を確かめてから講師が自分で行う
+（実行するコマンドは最後に表示する）。
+
+使い方（このリポジトリの一番上で）:
+    python3 tools/delivery/deliver.py init  <学習者用リポジトリの clone のパス>   # 初回（10/14）
+    python3 tools/delivery/deliver.py ch02  <学習者用リポジトリの clone のパス>   # 2回目以降（章ごと）
+    python3 tools/delivery/deliver.py list                                       # 章ごとの配付物の一覧
+"""
+
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# 初回（10/14）に入れるもの。学習者が最初の2日で使う Ch0・共通ルール・Ch1 の教材も一緒に入れる
+INIT = [
+    ("learner-template", "."),
+    ("docs/materials/ch00-git-setup", "docs/ch00-git-setup"),
+    ("docs/materials/rules", "docs/rules"),
+    ("docs/materials/ch01-java-basics", "docs/ch01-java-basics"),
+]
+
+# 章ごとに届けるもの：(講師用リポジトリの場所, 学習者用リポジトリの場所)
+# 練習用プロジェクトのテスト（Ch1・Ch2）と SQL（Ch3）は、初回の雛形にすでに入っている
+CHAPTERS = {
+    "ch02": {"title": "Ch2 Java オブジェクト指向", "start": "10/26", "files": [
+        ("docs/materials/ch02-java-oop", "docs/ch02-java-oop")]},
+    "ch03": {"title": "Ch3 SQL / Database", "start": "11/9", "files": [
+        ("docs/materials/ch03-sql", "docs/ch03-sql")]},
+    "ch04": {"title": "Ch4 Web / HTTP / REST", "start": "11/16", "files": [
+        ("docs/materials/ch04-http", "docs/ch04-http")]},
+    "ch05": {"title": "Ch5 Spring Boot 基礎", "start": "11/17", "needs_learner_app": True, "files": [
+        ("docs/materials/ch05-spring-boot", "docs/ch05-spring-boot"),
+        ("dist/learner-app/S5", "app")]},
+    "ch06": {"title": "Ch6 Spring Boot CRUD", "start": "11/26", "files": [
+        ("docs/materials/ch06-crud", "docs/ch06-crud")]},
+    "ch07": {"title": "Ch7 Spring Security", "start": "12/3", "needs_learner_app": True, "files": [
+        ("docs/materials/ch07-security", "docs/ch07-security"),
+        ("dist/learner-app/S7-delta", "app")]},
+    "ch08": {"title": "Ch8 JUnit / Mockito", "start": "12/7", "files": [
+        ("docs/materials/ch08-testing", "docs/ch08-testing")]},
+    "ch09": {"title": "Ch9 デバッグ・障害調査", "start": "12/14", "files": [
+        ("docs/materials/ch09-debugging", "docs/ch09-debugging")]},
+    "ch10": {"title": "Ch10 統合演習", "start": "12/17", "files": [
+        ("docs/materials/ch10-integration", "docs/ch10-integration")]},
+}
+
+# 学習者に絶対に届けてはいけないもの（コピー元にこれらが含まれていたら止める）
+FORBIDDEN = ["answers", "docs/instructor", "docs/plan", "app-complete", "application-local.yml"]
+
+
+def git(repo: Path, *args: str, check: bool = True) -> str:
+    result = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+    if check and result.returncode != 0:
+        sys.exit("git %s に失敗しました：\n%s" % (" ".join(args), result.stderr.strip()))
+    return result.stdout.strip()
+
+
+def check_learner_repo(repo: Path) -> None:
+    if not (repo / ".git").exists():
+        sys.exit("学習者用リポジトリの clone が見つかりません：%s" % repo)
+    if git(repo, "status", "--porcelain"):
+        sys.exit("学習者用リポジトリの clone に、コミットしていない変更があります。片付けてから実行してください。")
+    email = git(repo, "config", "user.email", check=False)
+    if not email.endswith("@users.noreply.github.com"):
+        print("注意：この clone の Git のメールアドレス（%s）は noreply ではありません。履歴に残り、学習者に見えます。" % email)
+
+
+def copy(pairs, repo: Path) -> list:
+    copied = []
+    for source, destination in pairs:
+        src = ROOT / source
+        if not src.exists():
+            sys.exit("配付するものがまだありません（未作成）：%s" % source)
+        if any(part in FORBIDDEN for part in Path(source).parts) or any(src.rglob("application-local.yml")):
+            sys.exit("学習者に届けてはいけないものが含まれています：%s" % source)
+        dst = repo / destination
+        if src.is_dir():
+            shutil.copytree(src, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns("target", ".git"))
+        else:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+        copied.append("%s → %s" % (source, destination))
+    return copied
+
+
+def deliver_init(repo: Path) -> None:
+    check_learner_repo(repo)
+    if git(repo, "rev-parse", "--verify", "HEAD", check=False):
+        sys.exit("学習者用リポジトリにすでにコミットがあります。初回の配付は、空のリポジトリにだけ行います。")
+    copied = copy(INIT, repo)
+    git(repo, "switch", "-c", "develop")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "chore: 学習用リポジトリの初期内容を配付")
+    git(repo, "branch", "main")
+    print("\n".join("  コピー：" + line for line in copied))
+    print("""
+準備ができました。内容を確かめてから、次のコマンドで送ってください（develop を先に送ると、既定のブランチが develop になります）：
+
+  cd %s
+  git push -u origin develop
+  git push -u origin main
+""" % repo)
+
+
+def deliver_chapter(chapter: str, repo: Path) -> None:
+    spec = CHAPTERS.get(chapter)
+    if spec is None:
+        sys.exit("知らない章です：%s（list で一覧を確認できます）" % chapter)
+    check_learner_repo(repo)
+    if spec.get("needs_learner_app"):
+        subprocess.run([sys.executable, str(ROOT / "tools/make-learner-version/make.py")], check=True)
+    # ブランチを作る前に、届けるものがそろっているかを確かめる（途中で止まって、空のブランチが残らないように）
+    missing = [source for source, _ in spec["files"] if not (ROOT / source).exists()]
+    if missing:
+        sys.exit("配付するものがまだありません（未作成）：" + "、".join(missing))
+    branch = "delivery/" + chapter
+    git(repo, "fetch", "-q", "origin")
+    git(repo, "switch", "-q", "-c", branch, "origin/develop")
+    copied = copy(spec["files"], repo)
+    git(repo, "add", "-A")
+    if not git(repo, "diff", "--cached", "--name-only"):
+        sys.exit("届ける変更がありません（すでに配付済みかもしれません）。")
+    git(repo, "commit", "-q", "-m", "docs: 教材 %s を配付" % spec["title"])
+    changed = git(repo, "diff", "--stat", "origin/develop..HEAD").splitlines()
+    print("\n".join("  コピー：" + line for line in copied))
+    print("  変更：" + (changed[-1] if changed else ""))
+    print("""
+準備ができました。差分を確かめてから（git -C %s diff origin/develop..HEAD）、次のコマンドで送ってください：
+
+  cd %s
+  git push -u origin %s
+  gh pr create --base develop --head %s --title "教材 %s 配付" --body-file <手順書の本文テンプレートを保存したファイル>
+
+PR を自分でマージしたら、学習者に「develop を pull してから %s のブランチを作ってください」と連絡します（開始日：%s）。
+""" % (repo, repo, branch, branch, spec["title"], chapter, spec["start"]))
+
+
+def show_list() -> None:
+    print("初回（10/14）：")
+    for source, destination in INIT:
+        print("  %-45s → %s" % (source, destination))
+    for chapter, spec in CHAPTERS.items():
+        ready = all((ROOT / source).exists() or source.startswith("dist/") for source, _ in spec["files"])
+        print("%s（%s 開始）%s：" % (spec["title"], spec["start"], "" if ready else "　※教材が未作成"))
+        for source, destination in spec["files"]:
+            print("  %-45s → %s" % (source, destination))
+
+
+def main() -> None:
+    if len(sys.argv) == 2 and sys.argv[1] == "list":
+        show_list()
+    elif len(sys.argv) == 3 and sys.argv[1] == "init":
+        deliver_init(Path(sys.argv[2]).resolve())
+    elif len(sys.argv) == 3:
+        deliver_chapter(sys.argv[1], Path(sys.argv[2]).resolve())
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

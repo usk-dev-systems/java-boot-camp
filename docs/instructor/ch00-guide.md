@@ -34,29 +34,15 @@
 
 ## 3. 学習者のリポジトリに初期内容を入れる手順（10/14）
 
-講師の PC で行います。`<学習者のユーザー名>` は置き換えてください。
+[配付の手順書（delivery-guide.md）の「3. 初回の配付」](delivery-guide.md#3-初回の配付1014) のとおり、スクリプトで行います。
 
 ```bash
-# 作業用のフォルダに learner-template の中身をコピーする
-cp -r learner-template /tmp/learner-init
-cd /tmp/learner-init
-
-# 新しいリポジトリとして初期化し、学習者のリポジトリに送る
-git init -b main
-git add .
-git commit -m "chore: 学習用リポジトリの初期内容を配付"
-git branch develop
-git remote add origin https://github.com/<学習者のユーザー名>/java-bootcamp-learner.git
-
-# 空のリポジトリに最初に push したブランチが既定のブランチになるため、develop を先に送る
-git push -u origin develop
-git push -u origin main
+python3 tools/delivery/deliver.py init <学習者のリポジトリの clone のパス>
 ```
 
-- push 後、学習者のリポジトリの画面で、既定のブランチが develop になっていることを確かめる。main になっていた場合は、学習者が Ch0 の 03 の 3-3 で直す（既定のブランチは所有者しか変えられない）
-
-- 講師の Git のメールアドレスも noreply にしておく（学習者のリポジトリの履歴に残るため）
-- `docs/` は空のまま配付し、共通ルールと Ch1 の教材は 10/15 中に **develop への配付 PR** で追加する（学習者は教材を GitHub の画面で読めばよい。Ch1 の自動チェック用テストは初期内容に含まれているので、作業用のブランチに pull し直す必要はない）
+- 雛形に加えて、**Ch0 の手順書・共通ルール・Ch1 の教材** も一緒に入る（学習者が最初の2日で使うため。初日に配付の PR を出す手間をなくす）
+- push は、スクリプトが表示するコマンドで、内容を確かめてから講師が行う（develop を先に送る）
+- 講師の Git のメールアドレスは noreply にしておく（学習者のリポジトリの履歴に残るため）
 
 ## 4. 当日の同席のポイント
 

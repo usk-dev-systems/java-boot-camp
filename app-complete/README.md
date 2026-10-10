@@ -6,7 +6,7 @@
 |---|---|---|
 | フロントエンド（`src/main/resources/static/`） | 完成（全12画面） | P6 |
 | バックエンド（`src/main/java/`） | 完成（仕様書 03 の API すべて） | P8 |
-| テスト（`src/test/java/`） | 完成（66件。Service は Mockito、Controller は MockMvc） | P9 |
+| テスト（`src/test/java/`） | 完成（67件。Service は Mockito、Controller は MockMvc） | P9 |
 
 技術：Java 21 / Spring Boot 4.1.1 / Spring Data JPA（Hibernate 7）/ Spring Security 7 / MySQL 8.4
 

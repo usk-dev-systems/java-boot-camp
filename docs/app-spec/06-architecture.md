@@ -117,8 +117,8 @@ spring:
 
 | テストクラス | 種類 | 学習者版での扱い |
 |---|---|---|
-| EmployeeServiceTest | Mockito（Repository を Mock にする） | Ch5 から配付（Ch8 で読む） |
-| EmployeeControllerTest | `@WebMvcTest` ＋ MockMvc | Ch5 から配付（Ch8 で読む） |
+| EmployeeServiceTest | Mockito（Repository を Mock にする） | Ch4 の配付で届ける（Ch8 で読む） |
+| EmployeeControllerTest | `@WebMvcTest` ＋ MockMvc | Ch4 の配付で届ける（Ch8 で読む） |
 | DepartmentServiceTest | Mockito | Ch8 で学習者が書く（F10） |
 | DepartmentControllerTest | MockMvc | Ch8 で学習者が書く（F11・推奨） |
 | RequestTypeServiceTest | Mockito | Ch8 で学習者が書く（F10） |
@@ -128,7 +128,7 @@ spring:
 
 - 社員・部署の Controller のテストは `@AutoConfigureMockMvc(addFilters = false)` で認証を外して書く。こうすると、認証がない Ch5〜Ch6 の学習者版でも同じテストがそのまま動く
 - 申請の Controller のテストと SecurityConfigTest は、`SecurityConfig` を読み込み、`user(...)` と `csrf()` を付けて送る
-- 完成版の合計：66件（2026-10-09 時点）。わざと不具合を入れて、テストが失敗することも確かめている
+- 完成版の合計：67件（2026-10-10 時点。Content-Type なしの 415 を追加）。わざと不具合を入れて、テストが失敗することも確かめている
 
 ## 8. 学習者版の作り方（段階）
 
@@ -136,7 +136,7 @@ spring:
 
 | 段階 | 配付する日 | 完成版から取り除いておくもの |
 |---|---|---|
-| S5（Ch5 の開始） | 11/17 | （pom.xml の Security の starter を `spring-security-crypto` に置き換える）部署の Service・Controller・DTO、申請種別のすべて、申請と承認履歴のすべて（entity・repository・service・controller・dto）、経費集計、認証（security・config の SecurityConfig・AuthController）、Security の依存、`GlobalExceptionHandler` の `AccessDeniedException` の扱い（Security のクラスを使うため。Ch7 で足す）、F02 の検索、F03 の形式チェック、F06 のページング、`departments.extension` のカラム、Employee 以外のテスト |
+| S5（Ch4 の配付で届ける。Ch4 は外から観察するだけで、中身を読むのは Ch5 から） | 11/16 | （pom.xml の Security の starter を `spring-security-crypto` に置き換える）部署の Service・Controller・DTO、申請種別のすべて、申請と承認履歴のすべて（entity・repository・service・controller・dto）、経費集計、認証（security・config の SecurityConfig・AuthController）、Security の依存、`GlobalExceptionHandler` の `AccessDeniedException` の扱い（Security のクラスを使うため。Ch7 で足す）、F02 の検索、F03 の形式チェック、F06 のページング、`departments.extension` のカラム、Employee 以外のテスト |
 | S7（Ch7 の開始） | 12/3 | 配付 PR で **追加** する：Security の依存（pom.xml）、`LoginUser`・`LoginUserDetailsService`・`JsonAuthenticationHandlers`（読む部品として）。学習者は `SecurityConfig`・`AuthController`・`GlobalExceptionHandler` の 403 の扱いを書く。取り込んだ直後は画面も API もすべて 401 になる（SecurityConfig がまだないため） |
 | S10（Ch10 の開始） | 12/17 | 配付 PR で **追加** する：Ch10 の Issue 一式（`docs/` と GitHub の Issue） |
 

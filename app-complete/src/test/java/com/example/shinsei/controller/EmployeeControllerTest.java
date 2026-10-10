@@ -121,6 +121,15 @@ class EmployeeControllerTest {
                 .andExpect(jsonPath("$.message").value("社員番号 E001 はすでに使われています"));
     }
 
+    @Test
+    @DisplayName("POST /api/employees：Content-Type を付けずに送れば 415 とメッセージ。Service は呼ばれない")
+    void create_withoutContentType() throws Exception {
+        mockMvc.perform(post("/api/employees").content(validJson()))
+                .andExpect(status().isUnsupportedMediaType())
+                .andExpect(jsonPath("$.message").value("Content-Type に application/json を指定してください"));
+        verify(employeeService, never()).create(any());
+    }
+
     private static EmployeeResponse yamada() {
         return new EmployeeResponse(1L, "E001", "山田 太郎", "yamada@example.com", Role.ADMIN, 1L, "人事部",
                 LocalDate.of(2019, 4, 1));

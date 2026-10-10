@@ -77,10 +77,28 @@ public class GlobalExceptionHandler {
                 .body(ErrorResponse.of(405, "この URL では " + e.getMethod() + " は使えません"));
     }
 
-    // 想定外のエラー（500）。原因はログにだけ出し、画面には詳しい内容を返さない
+    /*
+     * ここまでで扱わなかった例外。
+     * Spring MVC 自身が投げる例外（Content-Type の誤り、必須のパラメーターがない、など）は、
+     * 例外が持っているステータスコード（415・400 など）をそのまま返す。500 にしてしまうと、原因を調べられないため。
+     * それ以外は想定外のエラー（500）。原因はログにだけ出し、画面には詳しい内容を返さない。
+     */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleUnexpected(Exception e) {
+        if (e instanceof org.springframework.web.ErrorResponse springError) {
+            int status = springError.getStatusCode().value();
+            log.debug("リクエストを処理できませんでした（{}）: {}", status, e.getMessage());
+            return ResponseEntity.status(status).body(ErrorResponse.of(status, messageFor(status)));
+        }
         log.error("想定外のエラーが発生しました", e);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ErrorResponse.of(500, "システムエラーが発生しました"));
+    }
+
+    private static String messageFor(int status) {
+        return switch (status) {
+            case 400 -> "リクエストの形式が正しくありません";
+            case 415 -> "Content-Type に application/json を指定してください";
+            default -> "リクエストを処理できませんでした";
+        };
     }
 }

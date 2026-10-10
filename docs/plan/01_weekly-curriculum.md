@@ -77,8 +77,8 @@
 
 | 日付 | 章 | 内容 | 優先度 | Git | 課題・成果物 |
 |---|---|---|---|---|---|
-| 11/16（月） | Ch4 | クライアントとサーバー、リクエストとレスポンス、URL、HTTP、GET・POST、ステータスコード、JSON。ブラウザの開発者ツールで観察する | 必 | `ch04-http` ブランチ | 観察メモ（どの操作でどんなリクエストが飛んだか） |
-| 11/17（火） | Ch4→Ch5 | 午前：REST API の考え方、curl で観察用 API を呼ぶ（Ch4 終了）。午後：**Git の新しい流れ**（Ch1〜Ch4 のブランチを初めての PR で develop にマージ、develop を pull して Ch5 教材を受け取る）、Spring Boot プロジェクトの構成、アプリの起動 | 必 | **pull、PR の作成、merge** | 初めての PR |
+| 11/16（月） | Ch4 | 申請管理アプリ（Ch4 で配付）を起動する（中身はまだ読まない）。クライアントとサーバー、リクエストとレスポンス、URL、HTTP、GET・POST、ステータスコード、JSON。ブラウザの開発者ツールで観察する | 必 | `ch04-http` ブランチ | 観察メモ（どの操作でどんなリクエストが飛んだか） |
+| 11/17（火） | Ch4→Ch5 | 午前：REST API の考え方、curl で申請管理アプリの API を呼ぶ（Ch4 終了）。午後：**Git の新しい流れ**（Ch1〜Ch4 のブランチを初めての PR で develop にマージ、develop を pull して Ch5 教材を受け取る）、Spring Boot プロジェクトの構成 | 必 | **pull、PR の作成、merge** | 初めての PR |
 | 11/18（水） | Ch5 | Maven・pom.xml・依存関係、mvnw でのビルド・テスト・起動。Controller・Service・Repository の役割。社員 API の処理を Debugger で追う | 必 | Ch5 からは Issue ごとにブランチを切る | 社員一覧 API の処理の流れを図にする |
 | 11/19（木） | Ch5 | DI（コンストラクタインジェクション）、Entity・DTO、Spring Data JPA、MySQL 接続、application.yml | 必 | — | 社員 API を読み、データの変換の流れを説明する |
 | 11/20（金） | Ch5 | 小さな改修：社員の名前検索を追加する。**週次レビュー** | 必 | PR を出し、レビュー指摘に対応する | 社員の名前検索 API |

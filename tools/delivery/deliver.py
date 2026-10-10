@@ -35,11 +35,12 @@ CHAPTERS = {
         ("docs/materials/ch02-java-oop", "docs/ch02-java-oop")]},
     "ch03": {"title": "Ch3 SQL / Database", "start": "11/9", "files": [
         ("docs/materials/ch03-sql", "docs/ch03-sql")]},
-    "ch04": {"title": "Ch4 Web / HTTP / REST", "start": "11/16", "files": [
-        ("docs/materials/ch04-http", "docs/ch04-http")]},
-    "ch05": {"title": "Ch5 Spring Boot 基礎", "start": "11/17", "needs_learner_app": True, "files": [
-        ("docs/materials/ch05-spring-boot", "docs/ch05-spring-boot"),
+    # Ch4 で「HTTP を観察する相手」としてアプリを起動するため、学習者版のアプリ（S5）は Ch4 で届ける
+    "ch04": {"title": "Ch4 Web / HTTP / REST", "start": "11/16", "needs_learner_app": True, "files": [
+        ("docs/materials/ch04-http", "docs/ch04-http"),
         ("dist/learner-app/S5", "app")]},
+    "ch05": {"title": "Ch5 Spring Boot 基礎", "start": "11/17", "files": [
+        ("docs/materials/ch05-spring-boot", "docs/ch05-spring-boot")]},
     "ch06": {"title": "Ch6 Spring Boot CRUD", "start": "11/26", "files": [
         ("docs/materials/ch06-crud", "docs/ch06-crud")]},
     "ch07": {"title": "Ch7 Spring Security", "start": "12/3", "needs_learner_app": True, "files": [

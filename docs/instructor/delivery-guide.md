@@ -35,7 +35,12 @@
 |---|---|
 | 1 | 学習者から届いた collaborator の招待を承認する（GitHub の通知、またはメール） |
 | 2 | 講師の PC に、学習者のリポジトリを clone する。**このリポジトリとは別のフォルダ** にする（例：`~/work/java-bootcamp-learner`） |
-| 3 | その clone の Git のメールアドレスを、講師の noreply アドレスにする（`git -C <clone> config user.email <番号+ユーザー名@users.noreply.github.com>`）。学習者のリポジトリの履歴に残るため |
+| 3 | その clone の Git の **名前とメールアドレス** を設定する。メールアドレスは講師の noreply アドレスにする（学習者のリポジトリの履歴に残るため）。PC 全体（`--global`）に設定していない場合は、clone ごとに必要。設定がないと、配付のスクリプトは何もせずに止まる |
+
+```bash
+git -C <clone> config user.name "<講師の名前>"
+git -C <clone> config user.email <番号+ユーザー名@users.noreply.github.com>
+```
 
 ## 3. 初回の配付（10/14）
 

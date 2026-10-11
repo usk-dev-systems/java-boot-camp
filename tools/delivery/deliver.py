@@ -88,7 +88,13 @@ def check_learner_repo(repo: Path) -> None:
         sys.exit("学習者用リポジトリの clone が見つかりません：%s" % repo)
     if git(repo, "status", "--porcelain"):
         sys.exit("学習者用リポジトリの clone に、コミットしていない変更があります。片付けてから実行してください。")
+    # 名前かメールアドレスがないと、コピーした後のコミットで止まり、中途半端な状態が残るため、先に確かめる
+    name = git(repo, "config", "user.name", check=False)
     email = git(repo, "config", "user.email", check=False)
+    if not name or not email:
+        sys.exit("この clone の Git の名前とメールアドレスを設定してから実行してください：\n"
+                 "  git -C %s config user.name \"<講師の名前>\"\n"
+                 "  git -C %s config user.email <番号+ユーザー名@users.noreply.github.com>" % (repo, repo))
     if not email.endswith("@users.noreply.github.com"):
         print("注意：この clone の Git のメールアドレス（%s）は noreply ではありません。履歴に残り、学習者に見えます。" % email)
 

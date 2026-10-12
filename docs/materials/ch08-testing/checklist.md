@@ -2,7 +2,15 @@
 
 人に説明するつもりで、声に出して（またはメモに書いて）答えてみてください。答えられなかったものは、カッコの中の教材に戻ります。
 
-## テストの基本（[01](01-read-tests.md)）
+**チェックは、自分のリポジトリの Issue で付けます**（教材の画面のチェックボックスは押せないため）。
+
+1. 自分のリポジトリの GitHub の画面で「Issues」→「New issue」
+2. タイトルに `Ch8 セルフチェック` と入れる
+3. 下の枠の右上のコピーボタンを押し、本文に貼り付けて「Create」
+4. Issue の画面で、できたものにチェックを付ける（クリックで付けられる）
+
+````markdown
+## テストの基本（01）
 
 - [ ] テストを書く理由を2つ言える
 - [ ] IntelliJ と mvnw で、テストを実行して結果を読める
@@ -10,7 +18,7 @@
 - [ ] 正常系と異常系の違いを言える
 - [ ] `assertThat(…).isEqualTo(…)` と `assertThatThrownBy(…)` を使える
 
-## Service のテスト（[02](02-service-test.md)・[03](03-mockito.md)）
+## Service のテスト（02・03）
 
 - [ ] Service のテストで Repository を Mock にする理由を言える
 - [ ] `@Mock` と `@InjectMocks` の役割の違いを言える
@@ -21,7 +29,7 @@
 - [ ] 「わざと壊して、テストが失敗することを確かめる」理由を言える
 - [ ] `UnnecessaryStubbingException` が出たら、何を疑うかを言える
 
-## Controller のテスト（[04](04-controller-test.md)・推奨）
+## Controller のテスト（04・推奨）
 
 - [ ] Service のテストと Controller のテストで、確かめることの違いを言える
 - [ ] `@WebMvcTest`・`@MockitoBean`・`addFilters = false` の意味を言える
@@ -29,10 +37,11 @@
 - [ ] 入力チェック（400）を、Service ではなく Controller のテストで確かめる理由を言える
 - [ ] `@ParameterizedTest` を使う場面を言える
 
-## Git（[02](02-service-test.md#3-コードの履歴を調べるgit-log--p-と-git-blame40分)）
+## Git（02）
 
 - [ ] `git log -p` と `git blame` で、コードの変更の理由を調べられる
 
 ## Ch9 への準備
 
 - [ ] テストが失敗したとき、「テストが間違っている」のか「コードが間違っている」のかを、どうやって見分けるかを言える
+````

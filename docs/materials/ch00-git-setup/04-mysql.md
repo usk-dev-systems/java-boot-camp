@@ -60,7 +60,7 @@ SELECT VERSION(), @@character_set_server;
 
 Ch3 ではターミナルから MySQL を操作することもあります。そのための設定を今のうちに済ませます。
 
-1. ターミナルに次の3行をまとめて貼り付けて Enter（MySQL のコマンドの場所を、自分のアカウントの設定に追加します）
+1. ターミナル（PowerShell）に次の3行をまとめて貼り付けて Enter（MySQL のコマンドの場所を、自分のアカウントの設定に追加します）
 
 ```powershell
 $mysqlBin = 'C:\Program Files\MySQL\MySQL Server 8.4\bin'

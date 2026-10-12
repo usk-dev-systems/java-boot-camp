@@ -45,7 +45,8 @@
 | MySQL | データを保存しておくデータベース |
 | MySQL Workbench | MySQL の中身を見たり操作したりする画面つきの道具 |
 | winget | Windows にソフトをまとめてインストールする道具（Windows 11 に最初から入っている） |
-| PowerShell | Windows でコマンドを打つための画面 |
+| ターミナル | Windows でコマンドを打つためのアプリ（Windows Terminal）。スタートボタンの右クリックから開く |
+| PowerShell | ターミナルの中で使う、コマンドの種類。**この教材のコマンドは、すべて PowerShell で実行する**（「コマンドプロンプト」ではない） |
 
 ## 終わったら
 

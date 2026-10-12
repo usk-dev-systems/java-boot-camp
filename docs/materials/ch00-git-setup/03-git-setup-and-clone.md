@@ -3,7 +3,7 @@
 ## 3-1. Git の初期設定（3分）
 
 Git に「記録を残す人の名前とメールアドレス」を教えます。
-ターミナルで、次の4行を **自分の情報に書き換えてから** 貼り付けて Enter を押してください。
+ターミナル（PowerShell）で、次の4行を **自分の情報に書き換えてから** 貼り付けて Enter を押してください。
 
 ```powershell
 git config --global user.name "Taro Yamada"

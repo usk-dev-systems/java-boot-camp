@@ -142,7 +142,11 @@ if ($null -eq $mysqlVersion) {
     Add-Result 'mysql コマンド' '注意' "8.4 ではありません: $mysqlVersion。講師に伝えてください"
 }
 
-$workbenchFolder = Find-InstallFolder @("$env:ProgramFiles\MySQL\MySQL Workbench*")
+# PC 全体に入る場合（Program Files）と、自分のアカウントだけに入る場合（AppData\Local\Programs）がある
+$workbenchFolder = Find-InstallFolder @(
+    "$env:ProgramFiles\MySQL\MySQL Workbench*",
+    "$env:LOCALAPPDATA\Programs\MySQL\MySQL Workbench*"
+)
 if ($workbenchFolder) {
     Add-Result 'MySQL Workbench' 'OK' $workbenchFolder
 } else {

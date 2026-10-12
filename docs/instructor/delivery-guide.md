@@ -34,7 +34,7 @@
 | # | すること |
 |---|---|
 | 1 | 学習者から届いた collaborator の招待を承認する（GitHub の通知、またはメール） |
-| 2 | 講師の PC に、学習者のリポジトリを clone する。 (例：`cd ~/repository/java-boot-camp-learners`, `git clone https://github.com/usk-reds/java-boot-camp-test.git`） |
+| 2 | 講師の PC に、学習者のリポジトリを clone する。 （例：`cd ~/repository/java-boot-camp-learners`, `git clone https://github.com/usk-reds/java-boot-camp-test.git`） |
 | 3 | その clone の Git のメールアドレスを、講師の noreply アドレスにする（`git -C java-boot-camp-test config user.email 299482487+usk-dev-systems@users.noreply.github.com`, `git -C java-boot-camp-test config user.name YusukeW`）。学習者のリポジトリの履歴に残るため |
 
 ## 3. 初回の配付（10/14）
@@ -89,13 +89,13 @@ git push -u origin main
 
 ```bash
 # 1. このリポジトリの一番上で、配付用のブランチを作る（例：Ch2）
-python3 tools/delivery/deliver.py ch02 ~/work/java-bootcamp-learner
+python3 tools/delivery/deliver.py ch02 ~/repository/java-boot-camp-learners/java-boot-camp-test
 
 # 2. 中身を確かめる
-git -C ~/work/java-bootcamp-learner diff --stat origin/develop..HEAD
+git -C ~/repository/java-boot-camp-learners/java-boot-camp-test diff --stat origin/develop..HEAD
 
 # 3. 送って、PR を作る
-cd ~/work/java-bootcamp-learner
+cd ~/repository/java-boot-camp-learners/java-boot-camp-test
 git push -u origin delivery/ch02
 gh pr create --base develop --head delivery/ch02 --title "教材 Ch2 Java オブジェクト指向 配付" --body-file pr-body.md
 ```

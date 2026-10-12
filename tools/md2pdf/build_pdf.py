@@ -29,6 +29,8 @@ EMOJI = {
     "💡": "【ヒント】",
 }
 
+# コードの欄の英数字と罫線（─│├ など）は DejaVu Sans Mono で描く。日本語のフォントは罫線を全角の幅で描くため、
+# ツリーなどの図が崩れる。日本語の文字だけが、次の Noto Sans Mono CJK JP で描かれる
 CSS = """
 @page {
   size: A4;
@@ -44,7 +46,7 @@ table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9pt; p
 tr { page-break-inside: avoid; }
 th, td { border: 1px solid #bbb; padding: 4px 6px; vertical-align: top; }
 th { background: #eef2f6; }
-code { font-family: "Noto Sans Mono CJK JP", monospace; background: #f3f3f3; padding: 0 2px; font-size: 9pt; }
+code { font-family: "DejaVu Sans Mono", "Noto Sans Mono CJK JP", monospace; background: #f3f3f3; padding: 0 2px; font-size: 9pt; }
 pre { background: #f3f3f3; border: 1px solid #bbb; padding: 6px 8px; white-space: pre; font-size: 8pt; page-break-inside: avoid; }
 pre code { font-size: 8pt; }
 pre code { padding: 0; background: none; }

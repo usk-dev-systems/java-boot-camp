@@ -38,12 +38,14 @@ Spring は起動するときに、次のことをしています。
 ```
 Spring が作る順番（イメージ）
 
-PasswordEncoder（AppConfig の @Bean）  EmployeeRepository（JPA が実装を作る）  DepartmentRepository
-              └──────────────┬──────────────┴──────────────────┘
-                             ▼
-                     EmployeeService（3つを受け取る）
-                             ▼
-                     EmployeeController（EmployeeService を受け取る）
+① 部品を作る
+   ├─ PasswordEncoder（AppConfig の @Bean）
+   ├─ EmployeeRepository（JPA が実装を作る）
+   └─ DepartmentRepository（JPA が実装を作る）
+
+② ①の3つを渡して、EmployeeService を作る
+
+③ ②の EmployeeService を渡して、EmployeeController を作る
 ```
 
 ### なぜ自分で new しないのか

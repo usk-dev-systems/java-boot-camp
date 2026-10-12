@@ -94,8 +94,8 @@ IntelliJ の ▶ で起動しても、mvnw で起動しても、動くアプリ�
 社員の機能は、役割ごとに3つのクラスに分かれています。
 
 ```
-ブラウザ ─HTTP─▶ EmployeeController ─▶ EmployeeService ─▶ EmployeeRepository ─SQL─▶ MySQL
-         ◀─JSON─                    ◀─                 ◀─                    ◀─
+行き：ブラウザ ─HTTP─▶ EmployeeController ─▶ EmployeeService ─▶ EmployeeRepository ─SQL─▶ MySQL
+帰り：ブラウザ ◀─JSON─ EmployeeController ◀─ EmployeeService ◀─ EmployeeRepository ◀─────  MySQL
 ```
 
 | 層 | クラス | 役割 | たとえ（レストラン） |

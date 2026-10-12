@@ -133,15 +133,15 @@ git branch -d ch01-java-basics
 
 ここからは、課題ごとに次の流れで進めます。04 の名前検索の課題で、実際にやります。
 
-```
-① Issue を立てる      GitHub の Issues タブで、「何をするか」を書く。番号（#12 など）が振られる
-② ブランチを切る      develop を pull してから git switch -c feature/12-employee-name-search
-③ 作る・コミットする  これまでと同じ。テストを実行して、すべて成功することを確かめる
-④ PR を出す           説明欄の最後に「Closes #12」と書く
-⑤ レビューに対応する  追加でコミットして push
-⑥ 講師がマージする    Issue も自動で閉じる
-⑦ develop を pull     次の課題へ
-```
+| # | すること | 内容 |
+|---|---|---|
+| ① | Issue を立てる | GitHub の Issues タブで、「何をするか」を書く。番号（#12 など）が振られる |
+| ② | ブランチを切る | develop を pull してから `git switch -c feature/12-employee-name-search` |
+| ③ | 作る・コミットする | これまでと同じ。テストを実行して、すべて成功することを確かめる |
+| ④ | PR を出す | 説明欄の最後に「Closes #12」と書く |
+| ⑤ | レビューに対応する | 追加でコミットして push |
+| ⑥ | 講師がマージする | Issue も自動で閉じる |
+| ⑦ | develop を pull | 次の課題へ |
 
 読む課題やメモの課題は、Issue を立てずに `ch05-notes` のブランチにまとめます（Ch5 の終わりに1つの PR にします）。
 

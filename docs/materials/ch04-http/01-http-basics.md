@@ -51,15 +51,14 @@ spring:
 
 画面で「社員」を開くと、次のことが起きています。
 
-```
-ブラウザ                                        Spring Boot（localhost:8080）
-  │ ① 「employees.html をください」 ───────────▶ │
-  │ ◀─────────────── ② HTML・CSS・JavaScript   │
-  │                                              │
-  │ ③ JavaScript が「GET /api/employees」 ─────▶ │ ④ DB から社員を取り出す
-  │ ◀──────────────── ⑤ 社員の一覧（JSON）      │
-  │ ⑥ JavaScript が表に並べて表示する            │
-```
+| # | 向き | やり取り |
+|---|---|---|
+| ① | ブラウザ → Spring Boot | 「employees.html をください」 |
+| ② | ブラウザ ← Spring Boot | HTML・CSS・JavaScript |
+| ③ | ブラウザ → Spring Boot | JavaScript が「GET /api/employees」 |
+| ④ | （Spring Boot の中） | DB から社員を取り出す |
+| ⑤ | ブラウザ ← Spring Boot | 社員の一覧（JSON） |
+| ⑥ | （ブラウザの中） | JavaScript が表に並べて表示する |
 
 画面（HTML）とデータ（JSON）は、**別々のリクエスト** で届いています。Ch5 から読むのは、③〜⑤ の部分（API）です。
 
@@ -67,9 +66,11 @@ spring:
 
 ```
 http://localhost:8080/api/employees?name=山田
-└─┬┘  └───┬───┘ └┬─┘└─────┬─────┘└───┬────┘
-スキーム  ホスト   ポート     パス        クエリ
 ```
+
+| スキーム | | ホスト | | ポート | パス | | クエリ |
+|---|---|---|---|---|---|---|---|
+| `http` | `://` | `localhost` | `:` | `8080` | `/api/employees` | `?` | `name=山田` |
 
 | 部分 | 意味 | この例では |
 |---|---|---|

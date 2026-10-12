@@ -19,11 +19,11 @@
 
 ### 受け取る形・返す形
 
-```
-受け取る（DepartmentForm）：{ "code": "D05", "name": "総務部" }
-返す（DepartmentResponse） ：{ "id": 5, "code": "D05", "name": "総務部" }
-一覧                       ：[ DepartmentResponse, … ]
-```
+| | 形 |
+|---|---|
+| 受け取る（DepartmentForm） | `{ "code": "D05", "name": "総務部" }` |
+| 返す（DepartmentResponse） | `{ "id": 5, "code": "D05", "name": "総務部" }` |
+| 一覧 | `[ DepartmentResponse, … ]`（DepartmentResponse の配列） |
 
 ### 入力チェックとエラー
 

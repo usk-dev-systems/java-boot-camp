@@ -17,17 +17,16 @@ powershell -ExecutionPolicy Bypass -File .\tools\check-env.ps1
 
 ## 6-2. 結果を確認する
 
-✅ 成功したら：次のような一覧が表示され、すべての「結果」が **OK** になっています。
+✅ 成功したら：「項目」「結果」「内容」の3列の一覧が表示され、すべての「結果」が **OK** になっています。最後に「すべての項目が OK です。Ch0 は完了です。」と表示されます。
 
-```
-項目                     結果 内容
-----                     ---- ----
-Git                      OK   git version 2.xx.x.windows.x
-Git の名前               OK   Taro Yamada
-Git のメールアドレス     OK   12345678+taro-yamada-dev@users.noreply.github.com
-...
-すべての項目が OK です。Ch0 は完了です。
-```
+一覧の例（画面では、文字の幅で列がそろって表示されます）：
+
+| 項目 | 結果 | 内容 |
+|---|---|---|
+| Git | OK | `git version 2.xx.x.windows.x` |
+| Git の名前 | OK | `Taro Yamada` |
+| Git のメールアドレス | OK | `12345678+taro-yamada-dev@users.noreply.github.com` |
+| …（以下、Java・IntelliJ・MySQL などが続く） | | |
 
 | 結果 | 意味 | すること |
 |---|---|---|

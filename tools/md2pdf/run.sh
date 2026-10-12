@@ -64,7 +64,7 @@ docker run --rm \
   -v "$(pwd)/dist":/out \
   python:3.12-slim sh -c "
     apt-get update -qq &&
-    apt-get install -y -qq --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 fonts-noto-cjk >/dev/null &&
+    apt-get install -y -qq --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 fonts-noto-cjk fonts-dejavu-core >/dev/null &&
     pip install -q --no-cache-dir --root-user-action=ignore markdown==3.7 weasyprint==63.1 &&
     $commands
     true

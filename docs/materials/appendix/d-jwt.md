@@ -29,8 +29,9 @@ JWT は、`.` で区切られた3つの部分でできた文字列です。
 
 ```
 eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwicm9sZSI6IkFETUlOIiwiZXhwIjoxNzk4NzYxNjAwfQ.<署名>
-└──── ヘッダー ────┘ └──────────────────── ペイロード ────────────────────┘ └ 署名 ┘
 ```
+
+`.` で区切った1つ目がヘッダー、2つ目がペイロード、3つ目が署名です。
 
 | 部分 | 中身（Base64URL で変換したもの） |
 |---|---|

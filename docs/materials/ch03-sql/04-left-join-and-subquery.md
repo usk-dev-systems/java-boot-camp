@@ -122,8 +122,13 @@ WHERE NOT EXISTS (SELECT 1 FROM approval_requests r WHERE r.applicant_id = e.id)
 
 ```
 employees ──< employee_qualifications >── qualifications
-（社員）       （社員 id と資格 id の組）     （資格）
 ```
+
+| テーブル | 中身 |
+|---|---|
+| employees | 社員 |
+| employee_qualifications | 中間テーブル。「社員の id と資格の id の組」を1行ずつ持つ |
+| qualifications | 資格 |
 
 ### ER 図を読む
 

@@ -46,9 +46,16 @@ CREATE TABLE request_types (
 
 ### 受け取る形・返す形
 
+受け取る（RequestTypeForm）：
+
+```json
+{ "code": "TRAINING", "name": "研修参加", "requiresAmount": true, "requiresPeriod": true }
 ```
-受け取る（RequestTypeForm）  ：{ "code": "TRAINING", "name": "研修参加", "requiresAmount": true, "requiresPeriod": true }
-返す（RequestTypeResponse）  ：{ "id": 4, "code": "TRAINING", "name": "研修参加", "requiresAmount": true, "requiresPeriod": true }
+
+返す（RequestTypeResponse）：
+
+```json
+{ "id": 4, "code": "TRAINING", "name": "研修参加", "requiresAmount": true, "requiresPeriod": true }
 ```
 
 ### 入力チェックとエラー
@@ -106,10 +113,10 @@ PR の説明欄に、「R-18 は Ch10 で作る。今は、使われている種
 申請種別は、Ch10 で作る申請から **参照される** 側です。
 
 ```
-request_types（1）───（多）approval_requests
-   経費精算                  客先訪問の交通費（経費精算）
-                             出張の宿泊費（経費精算）
-                             …
+経費精算（request_types の1行）
+  ├─ 客先訪問の交通費（approval_requests の1行）
+  ├─ 出張の宿泊費（approval_requests の1行）
+  └─ …
 ```
 
 1つの申請種別に、たくさんの申請がぶら下がります。申請から見ると、「たくさんの申請が、1つの申請種別を参照する」ので、**多対一**（Many To One）です。

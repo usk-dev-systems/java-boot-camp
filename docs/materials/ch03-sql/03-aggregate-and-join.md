@@ -88,9 +88,8 @@ ORDER BY e.employee_code;
 | `e.name` / `d.name` | どちらのテーブルの name か。両方に name があるので、別名を付けて区別する |
 
 ```
-employees                               departments
-E001 山田 太郎  department_id = 1  ───▶  id = 1  人事部
-E002 佐藤 花子  department_id = 2  ───▶  id = 2  開発部
+employees の department_id = 1  ───▶  departments の id = 1（人事部）
+employees の department_id = 2  ───▶  departments の id = 2（開発部）
 ```
 
 `ON` の条件に合う組だけが結果に出ます。これが **INNER JOIN**（内部結合）です。

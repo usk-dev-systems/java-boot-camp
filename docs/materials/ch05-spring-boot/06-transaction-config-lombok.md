@@ -33,8 +33,8 @@ public class EmployeeService {
 create を呼ぶ
   → START TRANSACTION（Spring が自動で）
   → メソッドの中身（SELECT・INSERT …）
-  → 正常に終わった    → COMMIT（Spring が自動で）
-  → 例外が投げられた → ROLLBACK（Spring が自動で）
+  → 正常に終わったら：COMMIT（Spring が自動で）
+     例外が投げられたら：ROLLBACK（Spring が自動で）
 ```
 
 - **例外（RuntimeException）が投げられると、ロールバックされます。** `ConflictException` などのこのアプリの例外も、`RuntimeException` を継承しています

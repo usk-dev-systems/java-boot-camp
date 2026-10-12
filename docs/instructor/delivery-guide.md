@@ -34,13 +34,8 @@
 | # | すること |
 |---|---|
 | 1 | 学習者から届いた collaborator の招待を承認する（GitHub の通知、またはメール） |
-| 2 | 講師の PC に、学習者のリポジトリを clone する。**このリポジトリとは別のフォルダ** にする（例：`~/work/java-bootcamp-learner`） |
-| 3 | その clone の Git の **名前とメールアドレス** を設定する。メールアドレスは講師の noreply アドレスにする（学習者のリポジトリの履歴に残るため）。PC 全体（`--global`）に設定していない場合は、clone ごとに必要。設定がないと、配付のスクリプトは何もせずに止まる |
-
-```bash
-git -C <clone> config user.name "<講師の名前>"
-git -C <clone> config user.email <番号+ユーザー名@users.noreply.github.com>
-```
+| 2 | 講師の PC に、学習者のリポジトリを clone する。 (例：`cd ~/repository/java-boot-camp-learners`, `git clone https://github.com/usk-reds/java-boot-camp-test.git`） |
+| 3 | その clone の Git のメールアドレスを、講師の noreply アドレスにする（`git -C java-boot-camp-test config user.email 299482487+usk-dev-systems@users.noreply.github.com`, `git -C java-boot-camp-test config user.name YusukeW`）。学習者のリポジトリの履歴に残るため |
 
 ## 3. 初回の配付（10/14）
 
@@ -48,7 +43,7 @@ git -C <clone> config user.email <番号+ユーザー名@users.noreply.github.co
 
 ```bash
 # このリポジトリの一番上で
-python3 tools/delivery/deliver.py init ~/work/java-bootcamp-learner
+python3 tools/delivery/deliver.py init ~/repository/java-boot-camp-learners/java-boot-camp-test
 ```
 
 入るもの：
@@ -63,7 +58,7 @@ python3 tools/delivery/deliver.py init ~/work/java-bootcamp-learner
 スクリプトが表示するコマンドで送ります。**develop を先に送る** と、学習者のリポジトリの既定のブランチが develop になります。
 
 ```bash
-cd ~/work/java-bootcamp-learner
+cd ~/repository/java-boot-camp-learners/java-boot-camp-test
 git push -u origin develop
 git push -u origin main
 ```
@@ -155,3 +150,24 @@ gh pr create --base develop --head delivery/ch02 --title "教材 Ch2 Java オブ
 - 学習者が clone すると develop が取り出され、Ch0・共通ルール・Ch1 の教材と、Ch1・Ch2 の自動チェック用テストがそろっている
 - 講師用のもの（answers・docs/instructor・docs/plan）は含まれない
 - まだ作っていない章を指定すると、ブランチを作らずに止まる
+
+## 8. PDF の渡し方（Git を通さない）
+
+PDF は、学習者のリポジトリには入れません。**必要なときに、講師がファイルを直接渡します**（チャットやメールに添付する、など）。学習者が普段読むのは、自分のリポジトリの `docs/` の Markdown（GitHub の画面や IntelliJ で読める）です。
+
+| PDF | 渡す時期 | 理由 |
+|---|---|---|
+| `ch00.pdf` | 10/13 のキックオフ | 学習者のリポジトリができる前に、Ch0 の手順書が必要なため |
+| `ch01.pdf`〜`ch10.pdf`・`appendix.pdf` | 学習者に頼まれたとき（任意） | 印刷して読みたい、などのとき |
+
+作り方：
+
+```bash
+# このリポジトリの一番上で。dist/ に出力される（dist/ は Git に記録しない）
+sh tools/md2pdf/run.sh ch00          # 1つ
+sh tools/md2pdf/run.sh all           # 全部
+```
+
+- **教材を直したら、渡す前に作り直す**（表紙に作成日が入る）
+- `curriculum.pdf` は講師用の `docs/plan/` から作るので、学習者に渡す前に中身を確かめる
+- 模範解答・講師ガイドの PDF は作らない（`run.sh` の対象にもしていない）

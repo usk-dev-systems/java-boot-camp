@@ -699,7 +699,7 @@ java-boot-camp/
 
 ### 19.4 PDF 化
 
-教材は Markdown で書き、表を中心にします。PDF にするときは VS Code の Markdown PDF 系の拡張機能か pandoc を使う想定です。Mermaid のガントチャートは PDF に変換されない場合があるため、表形式の版も用意します（[02_gantt-learning.md](02_gantt-learning.md) を参照）。
+教材は Markdown で書き、表を中心にします。PDF は `tools/md2pdf/run.sh` で作ります（変換のライブラリは使い捨てのコンテナにだけ入れる。2026-10-10 に全章に対応）。PDF は学習者のリポジトリには入れず、講師が直接渡します（[講師ガイド：教材を学習者に届ける §8](../instructor/delivery-guide.md#8-pdf-の渡し方git-を通さない)）。Mermaid のガントチャートは PDF に変換されない場合があるため、表形式の版も用意します（[02_gantt-learning.md](02_gantt-learning.md) を参照）。
 
 ---
 

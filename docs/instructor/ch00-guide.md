@@ -53,7 +53,7 @@ python3 tools/delivery/deliver.py init <学習者のリポジトリの clone の
 ## 5. 完了の判定
 
 - 確認スクリプトの結果に NG がない
-- [checklist.md](../materials/ch00-git-setup/checklist.md) の「安全」の項目が満たされている（特にメールアドレスが noreply になっていること）
+- 学習者のリポジトリの「Ch0 セルフチェック」の Issue（[checklist.md](../materials/ch00-git-setup/checklist.md) を貼り付けたもの）で、「安全」の項目にチェックが付いている（特にメールアドレスが noreply になっていること）
 
 当日の残り時間は、共通ルールを読み、Ch1 の最初のテーマへ進んでよい。
 

@@ -32,4 +32,4 @@
 
 ## 最初に読む
 
-講師の方は、[配付の手順書](docs/instructor/delivery-guide.md) から読んでください。配付の時期と中身、学習者のリポジトリの準備が書いてあります。
+講師の方は、[講師用の地図](docs/instructor/map.md)（何がどこにあるか）と、[配付の手順書](docs/instructor/delivery-guide.md) から読んでください。配付の時期と中身、学習者のリポジトリの準備が書いてあります。

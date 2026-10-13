@@ -156,17 +156,51 @@ def deliver_chapter(chapter: str, repo: Path) -> None:
         sys.exit("届ける変更がありません（すでに配付済みかもしれません）。")
     git(repo, "commit", "-q", "-m", "docs: 教材 %s を配付" % spec["title"])
     changed = git(repo, "diff", "--stat", "origin/develop..HEAD").splitlines()
+    body = write_pr_body(chapter, spec)
     print("\n".join("  コピー：" + line for line in copied))
     print("  変更：" + (changed[-1] if changed else ""))
+    print("  PR の本文：" + str(body))
     print("""
 準備ができました。差分を確かめてから（git -C %s diff origin/develop..HEAD）、次のコマンドで送ってください：
 
   cd %s
   git push -u origin %s
-  gh pr create --base develop --head %s --title "教材 %s 配付" --body-file <手順書の本文テンプレートを保存したファイル>
+  gh pr create --base develop --head %s --title "%s" --body-file %s
 
-PR を自分でマージしたら、学習者に「develop を pull してから %s のブランチを作ってください」と連絡します（開始日：%s）。
-""" % (repo, repo, branch, branch, spec["title"], chapter, spec["start"]))
+（GitHub の画面で PR を作る場合は、上の「PR の本文」のファイルの中身を、説明欄に貼り付けます）
+PR を自分でマージしたら、学習者に連絡します（開始日：%s）。
+""" % (repo, repo, branch, branch, pr_title(chapter, spec), body, spec["start"]))
+
+
+# Ch2〜Ch4 は、Chapter ごとに1本の作業用のブランチを学習者が作る（Ch5 からは Issue ごと）
+CHAPTER_BRANCHES = {"ch02": "ch02-java-oop", "ch03": "ch03-sql", "ch04": "ch04-http"}
+
+
+def pr_title(chapter: str, spec: dict) -> str:
+    if chapter == "ch06-conflict":
+        return "部署の一覧の並び順をそろえる"
+    return "教材 %s 配付" % spec["title"]
+
+
+def write_pr_body(chapter: str, spec: dict) -> Path:
+    """配付の PR の説明欄を dist/pr-body/<章>.md に書き出す（dist/ は Git に記録しない）。"""
+    if chapter == "ch06-conflict":
+        # conflict の演習。学習者には「同僚の変更」として見せるので、配付の言葉を使わない
+        text = ("## 変更の内容\n"
+                "- 部署の一覧を、どの画面でも部署コードの順に並べるため、DepartmentRepository に一覧のメソッドを追加します。\n")
+    else:
+        if chapter in CHAPTER_BRANCHES:
+            steps = ("1. `git switch develop`\n2. `git pull`\n3. `git switch -c %s`\n\n"
+                     "詳しくは docs/rules/git-workflow.md の「作業用のブランチ」を見てください。\n" % CHAPTER_BRANCHES[chapter])
+        else:
+            steps = ("1. `git switch develop`\n2. `git pull`\n"
+                     "3. 教材の README（docs/ の、この Chapter のフォルダ）の「Git」の手順で進める\n\n"
+                     "詳しくは docs/rules/git-workflow.md の「Ch5 からのルール」を見てください。\n")
+        text = "## 配付する教材\n- %s（%s 開始）\n\n## 受け取り方\n%s" % (spec["title"], spec["start"], steps)
+    out = ROOT / "dist/pr-body" / (chapter + ".md")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding="utf-8")
+    return out
 
 
 def deliver_bugs(repo: Path, numbers: list) -> None:

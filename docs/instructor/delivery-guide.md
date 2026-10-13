@@ -97,7 +97,7 @@ git -C ~/repository/java-boot-camp-learners/java-boot-camp-test diff --stat orig
 # 3. 送って、PR を作る
 cd ~/repository/java-boot-camp-learners/java-boot-camp-test
 git push -u origin delivery/ch02
-gh pr create --base develop --head delivery/ch02 --title "教材 Ch2 Java オブジェクト指向 配付" --body-file pr-body.md
+gh pr create --base develop --head delivery/ch02 --title "教材 Ch2 Java オブジェクト指向 配付" --body-file <スクリプトが表示した PR の本文のファイル>
 ```
 
 4. GitHub の画面で PR の中身を確かめ、**講師が自分でマージする**
@@ -113,7 +113,11 @@ gh pr create --base develop --head delivery/ch02 --title "教材 Ch2 Java オブ
 | 届けてはいけないもの（模範解答、講師ガイド、計画書、完成版アプリ、`application-local.yml`）が含まれている | コピー元を確かめる |
 | 届ける変更がない | すでに配付済みでないか確かめる |
 
-### PR の本文のテンプレート（`pr-body.md`）
+### PR の本文
+
+PR の説明欄に貼る本文は、**スクリプトが章ごとに作ります**（`dist/pr-body/ch02.md` など。作った場所は、スクリプトの最後に表示されます）。`gh pr create` の `--body-file` にそのファイルを指定するか、GitHub の画面で PR を作るときに、ファイルの中身を説明欄に貼り付けます。
+
+Ch2 の場合の中身：
 
 ```markdown
 ## 配付する教材
@@ -126,6 +130,8 @@ gh pr create --base develop --head delivery/ch02 --title "教材 Ch2 Java オブ
 
 詳しくは docs/rules/git-workflow.md の「作業用のブランチ」を見てください。
 ```
+
+Ch5 からは、3 が「教材の README の『Git』の手順で進める」になります（Issue ごとにブランチを作るため）。
 
 ## 5. 学習者のアプリ（app/）の配付で気をつけること
 

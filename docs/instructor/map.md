@@ -8,6 +8,7 @@
 |---|---|
 | **配付の手順**（初回・章ごと・Ch9 の不具合・Ch10 の Issue・PDF） | `docs/instructor/delivery-guide.md` |
 | 配付のコマンド | `tools/delivery/deliver.py`（`init`・`ch02`〜`ch10`・`ch06-conflict`・`bugs`・`issues`・`list`） |
+| 配付の PR の説明欄に貼る本文 | `dist/pr-body/<章>.md`（配付のスクリプトが作る） |
 | 学習者が、その日に何をするか | `docs/plan/01_weekly-curriculum.md` |
 | 全体の日程（共有用） | `docs/plan/02_gantt-learning.md`（PDF：`dist/gantt-learning.pdf`） |
 | 章ごとの講師の進め方・レビュー観点・よくある誤答 | `docs/instructor/ch00-guide.md`、`ch01-review.md`〜`ch10-review.md` |
@@ -17,6 +18,7 @@
 | 共通ルール（AI の使い方・質問の仕方・完了の定義・Git・レビュー） | `docs/materials/rules/` |
 | 日報・質問・週の振り返りのテンプレート | `docs/materials/rules/templates/` |
 | PR の説明欄のひな形 | `learner-template/.github/pull_request_template.md` |
+| Issue・ブランチ・PR をいつ使うか | `docs/materials/rules/git-workflow.md` の「早見表」 |
 | Issue の書き方の例 | `docs/materials/ch05-spring-boot/04-name-search.md` の 2、`docs/materials/rules/git-workflow.md` の「Ch5 からのルール」、Ch10 の Issue の本文 `docs/materials/ch10-integration/issues/` |
 | セルフチェック（学習者が Issue に貼る） | 各章の `docs/materials/chNN-…/checklist.md` |
 | 申請管理システムの仕様 | `docs/app-spec/`（学習者には見せない。Ch10 の分は `docs/materials/ch10-integration/spec.md` に抜粋） |

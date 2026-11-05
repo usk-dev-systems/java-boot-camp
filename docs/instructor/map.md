@@ -11,6 +11,7 @@
 | 配付の PR の説明欄に貼る本文 | `dist/pr-body/<章>.md`（配付のスクリプトが作る） |
 | 学習者が、その日に何をするか | `docs/plan/01_weekly-curriculum.md` |
 | 全体の日程（共有用） | `docs/plan/02_gantt-learning.md`（PDF：`dist/gantt-learning.pdf`） |
+| 長期版（週20時間・22週）のカリキュラム・学習計画・進捗管理スプレッドシート | `docs/long-term-ver/README.md`（元データ：`plan-master.csv`、作り直し：`tools/long-term/build.sh`） |
 | 章ごとの講師の進め方・レビュー観点・よくある誤答 | `docs/instructor/ch00-guide.md`、`ch01-review.md`〜`ch10-review.md` |
 | 模範解答 | `answers/chNN/README.md`（Ch1・Ch2 のコードは `answers/practice-java/`、Ch3 の SQL は `answers/ch03/sql/`、Ch5〜Ch10 のアプリのコードは `answers/chNN/app/`） |
 | Ch9 の不具合の原因と直し方 | `bugs/README.md`、`bugs/NN-…/README.md` |

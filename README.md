@@ -12,6 +12,7 @@
 | [docs/plan/01_weekly-curriculum.md](docs/plan/01_weekly-curriculum.md) | 週次・日次カリキュラム |
 | [docs/plan/02_gantt-learning.md](docs/plan/02_gantt-learning.md) | 学習期間のガントチャート |
 | [docs/plan/03_gantt-production.md](docs/plan/03_gantt-production.md) | 教材制作のガントチャートと、進み具合 |
+| [docs/long-term-ver/](docs/long-term-ver/README.md) | 長期版（週20時間・22週）のカリキュラム・学習計画・ガントチャート、複数学習者の進捗管理スプレッドシート |
 
 ## 中身
 

@@ -12,7 +12,7 @@ if [ "$#" -eq 0 ]; then
   exit 1
 fi
 if [ "$1" = "all" ]; then
-  set -- ch00 ch01 ch02 ch03 ch04 ch05 ch06 ch07 ch08 ch09 ch10 appendix curriculum
+  set -- ch00 ch01 ch02 ch03 ch04 ch05 ch06 ch07 ch08 ch09 ch10 appendix curriculum longterm
 fi
 
 # 1つのコンテナの中で、続けて変換する（コンテナの準備は1回で済ませる）
@@ -43,6 +43,10 @@ for target in "$@"; do
     curriculum)
       dir="docs/plan"
       files="01_weekly-curriculum.md"
+      ;;
+    longterm)
+      dir="docs/long-term-ver"
+      files="README.md 01_weekly-curriculum.md 02_study-plan.md 04_gantt-spreadsheet.md"
       ;;
     *)
       echo "未対応の対象です: $target" >&2

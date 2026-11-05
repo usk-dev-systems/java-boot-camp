@@ -1,0 +1,68 @@
+章ID,章名,項目ID,項目名,区分,標準学習時間,備考
+CH00,Ch0 環境構築,CH00-01,インストールと Git の基本,必須,3,教材 docs/ch00-git-setup/ の 00〜02。事前準備（GitHub アカウント・リポジトリ作成）は前日までに済ませる
+CH00,Ch0 環境構築,CH00-02,Git の設定と clone,必須,1,03
+CH00,Ch0 環境構築,CH00-03,MySQL と IntelliJ の設定,必須,2,04・05
+CH00,Ch0 環境構築,CH00-04,最終確認とセルフチェック,必須,2,06 と checklist.md（セルフチェックの Issue を作る）
+CH01,Ch1 Java 基礎,CH01-01,プログラムの基本構造と初めての commit,必須,8,共通ルール（docs/rules/）を読む。初日から commit・push
+CH01,Ch1 Java 基礎,CH01-02,変数・データ型・演算子,必須,8,
+CH01,Ch1 Java 基礎,CH01-03,String と if 文,必須,8,
+CH01,Ch1 Java 基礎,CH01-04,for 文,必須,5,
+CH01,Ch1 Java 基礎,CH01-05,switch・三項演算子,推奨,3,
+CH01,Ch1 Java 基礎,CH01-06,while・ネストした繰り返し,推奨,2,
+CH01,Ch1 Java 基礎,CH01-07,配列と Debugger,必須,6,IntelliJ Debugger の初回
+CH01,Ch1 Java 基礎,CH01-08,メソッド・引数・戻り値,必須,2,
+CH01,Ch1 Java 基礎,CH01-09,Ch1 まとめ課題,必須,2,チェックポイント0（週次レビュー）。レビュー後に Ch2 の教材を配付
+CH02,Ch2 Java オブジェクト指向,CH02-01,クラス・インスタンス・フィールド・メソッド,必須,8,Ch2 の教材を受け取る（develop を pull）
+CH02,Ch2 Java オブジェクト指向,CH02-02,コンストラクタ・カプセル化・static,必須,8,IntelliJ のコード探索
+CH02,Ch2 Java オブジェクト指向,CH02-03,継承・オーバーライド・super,必須,6,
+CH02,Ch2 Java オブジェクト指向,CH02-04,抽象クラス,推奨,2,
+CH02,Ch2 Java オブジェクト指向,CH02-05,interface・多態性,必須,8,
+CH02,Ch2 Java オブジェクト指向,CH02-06,パッケージと複数クラスの演習,必須,4,週次レビュー
+CH02,Ch2 Java オブジェクト指向,CH02-07,Collection・List・Map・enum,必須,8,
+CH02,Ch2 Java オブジェクト指向,CH02-08,例外・スタックトレース・null,必須,8,スタックトレースの読み方
+CH02,Ch2 Java オブジェクト指向,CH02-09,Optional・Stream を読む・日付,必須,6,
+CH02,Ch2 Java オブジェクト指向,CH02-10,Stream を書く・record,推奨,2,
+RV1,復習・総合課題①,RV1-01,Java 総合課題（社員管理のコンソールアプリ）・復習日,必須,8,チェックポイント1（週次レビュー）。レビュー後に Ch3 の教材を配付
+CH03,Ch3 SQL,CH03-01,DB の基本と SELECT,必須,8,MySQL Workbench で接続
+CH03,Ch3 SQL,CH03-02,INSERT・UPDATE・DELETE と外部キー,必須,8,
+CH03,Ch3 SQL,CH03-03,集計・GROUP BY・INNER JOIN,必須,6,
+CH03,Ch3 SQL,CH03-04,HAVING,推奨,2,
+CH03,Ch3 SQL,CH03-05,LEFT JOIN・サブクエリを読む・リレーション,必須,6,
+CH03,Ch3 SQL,CH03-06,サブクエリを書く・ER 図,推奨,2,
+CH03,Ch3 SQL,CH03-07,Index・Transaction・既存 SQL の読解,必須,4,週次レビュー。レビュー後に Ch4 の教材と学習者版アプリ（app/）を配付
+CH04,Ch4 HTTP・REST,CH04-01,アプリの起動と HTTP の基本・開発者ツール,必須,8,申請管理アプリを起動して観察（中身はまだ読まない）
+CH04,Ch4 HTTP・REST,CH04-02,REST と curl,必須,4,
+BF1,バッファ①,BF1-01,復習・遅れの吸収（Ch1〜Ch4 の弱いところ、発展課題）,バッファ,10,Ch5 の教材（付録A・共通ルールの最新版を含む）を配付
+CH05,Ch5 Spring Boot 基礎,CH05-01,初めての Pull Request とプロジェクトの構成,必須,4,Ch1〜Ch4 のブランチを PR で develop に取り込む（pull・PR・merge）
+CH05,Ch5 Spring Boot 基礎,CH05-02,Maven・3つの層・Debugger,必須,8,
+CH05,Ch5 Spring Boot 基礎,CH05-03,DI・Entity・DTO・JPA・application.yml,必須,8,
+CH05,Ch5 Spring Boot 基礎,CH05-04,社員の名前検索（Issue → ブランチ → PR）,必須,4,最初の作業 Issue。週次レビュー
+CH05,Ch5 Spring Boot 基礎,CH05-05,入力チェック・例外処理・ログ,必須,8,
+CH05,Ch5 Spring Boot 基礎,CH05-06,トランザクション・設定,必須,6,
+CH05,Ch5 Spring Boot 基礎,CH05-07,プロファイル・Lombok・付録A,推奨,2,
+CH06,Ch6 Spring Boot CRUD,CH06-01,部署の一覧・詳細・登録と conflict の解消,必須,8,conflict の演習（講師が配付 PR を出す）
+CH06,Ch6 Spring Boot CRUD,CH06-02,部署の更新・削除,必須,4,週次レビュー
+CH06,Ch6 Spring Boot CRUD,CH06-03,申請種別の CRUD,必須,8,
+CH06,Ch6 Spring Boot CRUD,CH06-04,検索・ページング・N+1,必須,6,
+CH06,Ch6 Spring Boot CRUD,CH06-05,ページングの実装・@Query,推奨,2,
+CH06,Ch6 Spring Boot CRUD,CH06-06,部署に内線番号を追加（改修）,必須,8,Ch6 の最後。レビュー後に Ch7 の教材・付録B〜D・認証の部品を配付
+CH07,Ch7 Spring Security,CH07-01,認証の仕組みとログイン・ログアウト,必須,8,取り込んだ直後は画面が標準のログイン画面になる（想定どおり）
+CH07,Ch7 Spring Security,CH07-02,権限（URL 単位）・403・CSRF,必須,4,週次レビュー・チェックポイント2
+CH07,Ch7 Spring Security,CH07-03,Ch7 の仕上げ,必須,4,
+BF2,バッファ②,BF2-01,復習・遅れの吸収（Ch5〜Ch7 の弱いところ、付録B）,バッファ,10,Ch8 の教材を配付
+CH08,Ch8 JUnit・Mockito,CH08-01,既存テストを読む・JUnit,必須,4,
+CH08,Ch8 JUnit・Mockito,CH08-02,Service のテスト（正常系・異常系）,必須,8,git log -p・git blame
+CH08,Ch8 JUnit・Mockito,CH08-03,Mockito（申請種別のテスト）,必須,8,
+CH08,Ch8 JUnit・Mockito,CH08-04,Controller のテスト（MockMvc）,推奨,8,
+RV2,復習日②,RV2-01,復習日（Ch5〜Ch8 の弱いところ、未完了の課題の仕上げ）,必須,8,週次レビュー。レビュー後に Ch9 の教材と障害のブランチ（bugs/NN）を配付
+CH09,Ch9 デバッグ・障害調査,CH09-01,調査の8ステップ・API のエラー（障害01〜04）,必須,8,障害のブランチを pull
+CH09,Ch9 デバッグ・障害調査,CH09-02,404・500・SQL・JPA の調査（障害10〜13）,必須,8,
+CH09,Ch9 デバッグ・障害調査,CH09-03,起動エラー・ログ調査（障害05〜09）,必須,8,Ch10 の教材と Issue を配付・登録
+CH10,Ch10 統合演習,CH10-01,仕様の読み込み・Issue の分割と見積もり・申請の Entity,必須,8,Issue から始める流れ
+CH10,Ch10 統合演習,CH10-02,申請の登録・自分の申請・詳細,必須,4,週次レビュー
+CH10,Ch10 統合演習,CH10-03,承認・却下,必須,8,
+CH10,Ch10 統合演習,CH10-04,申請の Service のテスト,必須,8,
+CH10,Ch10 統合演習,CH10-05,承認待ち一覧・取り下げ,推奨,8,
+CH10,Ch10 統合演習,CH10-06,Controller のテスト・動作確認・面談対策,推奨,8,
+CH10,Ch10 統合演習,CH10-07,承認履歴・経費集計,発展,4,週次レビュー
+CH10,Ch10 統合演習,CH10-08,最終レビュー・リリース PR・振り返り,必須,8,最終レビュー。develop → main のリリース PR

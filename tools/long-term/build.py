@@ -320,10 +320,11 @@ def build_learner_sheet(ws, name, rows, sample):
     body = f"{g0}{R_FIRST}:{g1}{R_LAST}"
     top = f"{g0}{R_MONTH}:{g1}{R_LAST}"
     base = f'AND($D{R_FIRST}="予定",{g0}${R_DATE}<>"",$E{R_FIRST}<>"",$F{R_FIRST}<>"",{g0}${R_DATE}>=$E{R_FIRST},{g0}${R_DATE}<=$F{R_FIRST},{g0}${R_CAP}>0'
-    # 実績（緑）：終了日が空なら今日まで。未着手（開始日が空）は描かない
+    # 実績（緑）：終了日が空なら今日まで。未着手（開始日が空）は描かない。
+    # 予定より先行して、開始日が今日より未来でも描く（終了日が空のときは開始日の1日だけ）
     ws.conditional_formatting.add(body, FormulaRule(
-        formula=[f'AND($D{R_FIRST}="実績",{g0}${R_DATE}<>"",$E{R_FIRST}<>"",$E{R_FIRST}<=TODAY(),{g0}${R_DATE}>=$E{R_FIRST},'
-                 f'{g0}${R_DATE}<=IF($F{R_FIRST}<>"",$F{R_FIRST},TODAY()))'],
+        formula=[f'AND($D{R_FIRST}="実績",{g0}${R_DATE}<>"",$E{R_FIRST}<>"",{g0}${R_DATE}>=$E{R_FIRST},'
+                 f'{g0}${R_DATE}<=IF($F{R_FIRST}<>"",$F{R_FIRST},MAX(TODAY(),$E{R_FIRST})))'],
         fill=PatternFill("solid", bgColor="70AD47", fgColor="70AD47"), stopIfTrue=True))
     for kind, color in (("必須", "2F5496"), ("推奨", "5B9BD5"), ("発展", "BDD7EE"), ("バッファ", "A6A6A6")):
         ws.conditional_formatting.add(body, FormulaRule(formula=[f'{base},$L{R_FIRST}="{kind}")'],

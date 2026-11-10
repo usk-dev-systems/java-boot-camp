@@ -83,7 +83,7 @@ git push -u origin main
 | Ch9 の障害のブランチ（`bugs`） | 12/11（金）〜12/13（日）のうち（日ごとに分けてもよい） | `bugs/01`〜`bugs/13` のブランチ（`app/` を丸ごと入れ替えたもの。**develop にマージしない**） | ブランチ |
 | Ch10 | 12/16（水） | 教材（仕様書の抜粋と Issue の本文を含む）。マージした後に、Issue を GitHub に登録する（`deliver.py issues`） | `docs/ch10-integration/`、Issues |
 
-一覧は `python3 tools/delivery/deliver.py list` でも見られます（まだ作っていない章には「未作成」と表示されます）。
+一覧は `python3 tools/delivery/deliver.py list` でも見られます（まだ作っていない章には「未作成」と表示されます）。章ごとにコピーして実行できるコマンドは、[配付コマンド一覧](delivery-commands.md) にまとめています。
 
 ### 手順
 

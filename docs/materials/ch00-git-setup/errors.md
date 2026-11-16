@@ -28,6 +28,7 @@
 | clone で `Repository not found` | URL の間違い、または別の GitHub アカウントでログインしている | URL を GitHub の「Code」ボタンからコピーし直す。ブラウザでログインしているアカウントを確認する |
 | clone でログイン画面が出ずに失敗する | 認証の情報が古いまま残っている | `git credential-manager github login` を実行し、表示に従ってログインし直してから clone をやり直す |
 | clone したのにフォルダが空、または `README.md` がない | 講師がまだ教材を入れていない | 講師に連絡する |
+| clone したフォルダの名前が `java-bootcamp-＜氏名＞` になっている（`java-bootcamp-learner` ではない） | clone のコマンドの最後に、保存先の名前 `java-bootcamp-learner` を付け忘れた | `cd C:\dev` に移動し、`Rename-Item java-bootcamp-＜氏名＞ java-bootcamp-learner` でフォルダの名前を変える（中身はそのまま使える） |
 | `git switch -c` で `already exists` | 同じ名前のブランチがすでにある | `git switch ch01-java-basics` で切り替えるだけでよい |
 | `fatal: not a git repository` | リポジトリのフォルダの外でコマンドを打っている | `cd C:\dev\java-bootcamp-learner` で移動してからやり直す |
 

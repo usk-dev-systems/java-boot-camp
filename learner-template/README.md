@@ -1,4 +1,6 @@
-# java-bootcamp-learner
+# java-bootcamp-＜氏名＞
+
+> GitHub のリポジトリ名は `java-bootcamp-＜自分の氏名＞`（例：`java-bootcamp-x_yyyy`）です。PC の中のフォルダ名は、全員 `java-bootcamp-learner` にそろえます。
 
 Java バックエンド養成プログラム（2026-10-15〜2026-12-31）の学習用リポジトリです。
 このリポジトリに、自分で書いたコードを積み上げていきます。

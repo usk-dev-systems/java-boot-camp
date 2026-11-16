@@ -44,7 +44,7 @@ git status
 
 ### 手順2：GitHub で PR を作る
 
-1. ブラウザで、自分のリポジトリ（`https://github.com/{自分のユーザー名}/java-bootcamp-learner`）を開く
+1. ブラウザで、自分のリポジトリ（`https://github.com/{自分のユーザー名}/java-bootcamp-{自分の氏名}`）を開く
 2. 上の **Pull requests** タブ → 緑の **New pull request**
 3. 次のように選ぶ
 

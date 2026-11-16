@@ -34,8 +34,33 @@
 | # | すること |
 |---|---|
 | 1 | 学習者から届いた collaborator の招待を承認する（GitHub の通知、またはメール） |
-| 2 | 講師の PC に、学習者のリポジトリを clone する。 （例：`cd ~/repository/java-boot-camp-learners`, `git clone https://github.com/usk-reds/java-boot-camp-test.git`） |
-| 3 | その clone の Git のメールアドレスを、講師の noreply アドレスにする（`git -C java-boot-camp-test config user.email 299482487+usk-dev-systems@users.noreply.github.com`, `git -C java-boot-camp-test config user.name YusukeW`）。学習者のリポジトリの履歴に残るため |
+| 2 | 講師の PC に、学習者のリポジトリを clone する。**学習者ごとに個人フォルダを作り、その下に `java-bootcamp-learner` という名前で clone する**（下の「clone の置き場所」） |
+| 3 | その clone の Git のメールアドレスを、講師の noreply アドレスにする（`git -C "$CLONE" config user.email 299482487+usk-dev-systems@users.noreply.github.com`, `git -C "$CLONE" config user.name YusukeW`）。学習者のリポジトリの履歴に残るため |
+
+### clone の置き場所（学習者が複数いるとき）
+
+学習者の GitHub のリポジトリ名は `java-bootcamp-＜氏名＞`（例：`java-bootcamp-x_yyyy`）です。講師の PC では、**学習者ごとの個人フォルダの下に、`java-bootcamp-learner` というフォルダ名で clone します。**（学習者の PC のフォルダ名と同じにそろえるためです）
+
+```
+~/rts/java-bootcamp-learners/        ← 置き場所（講師の PC の好きな場所でよい）
+  x_yyyy/
+    java-bootcamp-learner/           ← x_yyyy さんのリポジトリの clone
+  g_familyname/
+    java-bootcamp-learner/
+```
+
+```bash
+# 学習者を決める（氏名。リポジトリ名の java-bootcamp- の後ろと同じ）
+LEARNER=x_yyyy
+LEARNERS_DIR=~/rts/java-bootcamp-learners
+CLONE=$LEARNERS_DIR/$LEARNER/java-bootcamp-learner
+
+# 最初の1回だけ：clone する
+mkdir -p "$LEARNERS_DIR/$LEARNER"
+git clone https://github.com/＜学習者のユーザー名＞/java-bootcamp-$LEARNER.git "$CLONE"
+```
+
+以降のコマンドの `"$CLONE"` は、この変数です。別の学習者に配付するときは、`LEARNER` を書き換えます。複数人への配付の流れは、[配付コマンド一覧](delivery-commands.md) にあります。
 
 ## 3. 初回の配付（10/14）
 
@@ -43,7 +68,7 @@
 
 ```bash
 # このリポジトリの一番上で
-python3 tools/delivery/deliver.py init ~/repository/java-boot-camp-learners/java-boot-camp-test
+python3 tools/delivery/deliver.py init "$CLONE"
 ```
 
 入るもの：
@@ -58,7 +83,7 @@ python3 tools/delivery/deliver.py init ~/repository/java-boot-camp-learners/java
 スクリプトが表示するコマンドで送ります。**develop を先に送る** と、学習者のリポジトリの既定のブランチが develop になります。
 
 ```bash
-cd ~/repository/java-boot-camp-learners/java-boot-camp-test
+cd "$CLONE"
 git push -u origin develop
 git push -u origin main
 ```
@@ -89,13 +114,13 @@ git push -u origin main
 
 ```bash
 # 1. このリポジトリの一番上で、配付用のブランチを作る（例：Ch2）
-python3 tools/delivery/deliver.py ch02 ~/repository/java-boot-camp-learners/java-boot-camp-test
+python3 tools/delivery/deliver.py ch02 "$CLONE"
 
 # 2. 中身を確かめる
-git -C ~/repository/java-boot-camp-learners/java-boot-camp-test diff --stat origin/develop..HEAD
+git -C "$CLONE" diff --stat origin/develop..HEAD
 
 # 3. 送って、PR を作る
-cd ~/repository/java-boot-camp-learners/java-boot-camp-test
+cd "$CLONE"
 git push -u origin delivery/ch02
 gh pr create --base develop --head delivery/ch02 --title "教材 Ch2 Java オブジェクト指向 配付" --body-file <スクリプトが表示した PR の本文のファイル>
 ```

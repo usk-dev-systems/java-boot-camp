@@ -14,7 +14,7 @@
 
 - [ ] `git --version` で Git のバージョンが表示される
 - [ ] `java -version` の結果が `"21.` で始まる
-- [ ] `C:\dev\java-bootcamp-learner` に、GitHub のリポジトリが clone されている
+- [ ] `C:\dev\java-bootcamp-learner` に、GitHub のリポジトリ（`java-bootcamp-＜自分の氏名＞`）が clone されている
 - [ ] `git branch` で、`*` 印が `ch01-java-basics` に付いている
 - [ ] MySQL Workbench で `SELECT VERSION(), @@character_set_server;` を実行し、`8.4.x` と `utf8mb4` が表示された
 - [ ] `mysql --version` でバージョンが表示される

@@ -164,7 +164,8 @@ if ($null -ne $gitVersion) {
     }
 
     $remote = Get-CommandOutput 'git' @('-C', $repoRoot, 'remote', 'get-url', 'origin')
-    if ($remote -match 'java-bootcamp-learner') {
+    # 新しい名前は java-bootcamp-＜氏名＞。すでに始めている人の旧名（java-bootcamp-learner）も、java-bootcamp- で始まるので OK になる
+    if ($remote -match '/java-bootcamp-[A-Za-z0-9_-]+(\.git)?$') {
         Add-Result 'clone 元' 'OK' $remote
     } else {
         Add-Result 'clone 元' 'NG' "想定と違うリポジトリです: $remote。03 の 3-3 を確認してください"

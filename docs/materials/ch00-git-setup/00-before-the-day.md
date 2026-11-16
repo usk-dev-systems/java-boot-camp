@@ -58,7 +58,7 @@ GitHub に記録を送ると、通常は記録に自分のメールアドレス�
 
 | 項目 | 入力する内容 |
 |---|---|
-| Repository name | `java-bootcamp-learner` |
+| Repository name | `java-bootcamp-＜自分の氏名＞`（例：氏名が `x_yyyy` なら `java-bootcamp-x_yyyy`）。氏名は、講師から伝えられた書き方（小文字の半角英数字と `_`）にする |
 | Description | 空欄でよい |
 | 公開範囲 | **Private**（非公開）を選ぶ |
 | Add a README file など | **何もチェックしない**（講師が中身を入れるため、空のまま作る） |

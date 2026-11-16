@@ -40,14 +40,16 @@ cd C:\dev
 
 ## 3-3. リポジトリを clone する（5分）
 
-1. ブラウザで、事前準備で作った `java-bootcamp-learner` リポジトリの画面を開く
+1. ブラウザで、事前準備で作った `java-bootcamp-＜自分の氏名＞` リポジトリの画面を開く
    - 画面左上のブランチの表示が **`develop`** になっていることを確かめる。`main` になっていたら、「Settings」→「General」の「Default branch」の横にある ⇄ ボタンを押し、`develop` を選んで「Update」を押す（clone したときに、最初から develop が取り出されるようにするため）
 2. 緑色の **「Code」** ボタン → **「HTTPS」** タブ → URL の右のコピーボタンを押す
-3. ターミナルで、`git clone ` の後ろにコピーした URL を貼り付けて Enter
+3. ターミナルで、`git clone ` の後ろにコピーした URL を貼り付け、**その後ろに半角スペースと `java-bootcamp-learner` を付けて** Enter
 
 ```powershell
-git clone https://github.com/＜自分のユーザー名＞/java-bootcamp-learner.git
+git clone https://github.com/＜自分のユーザー名＞/java-bootcamp-＜自分の氏名＞.git java-bootcamp-learner
 ```
+
+> 最後の `java-bootcamp-learner` は、PC の中に作られるフォルダの名前です。**リポジトリの名前（氏名入り）とは別に、全員この名前にそろえます。** 以降の教材の `C:\dev\java-bootcamp-learner` は、このフォルダを指します。
 
 4. 初めての場合は、GitHub へのログインを求めるウィンドウが開きます
    - **「Sign in with your browser」** を選ぶ

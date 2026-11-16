@@ -7,12 +7,38 @@
 
 ## 最初に（準備）
 
-最初に1回、学習者のリポジトリを講師の PC に clone し、Git のメールアドレスを講師の noreply アドレスにします（手順書 §2）。以降のコマンドでは、clone の場所を次の変数で表します。
+最初に1回、学習者のリポジトリを講師の PC に clone し、Git のメールアドレスを講師の noreply アドレスにします（手順書 §2）。clone は、**学習者ごとの個人フォルダの下に、`java-bootcamp-learner` という名前で置きます。**
+
+```
+~/rts/java-bootcamp-learners/
+  x_yyyy/java-bootcamp-learner/        ← x_yyyy さんのリポジトリ（GitHub 上は java-bootcamp-x_yyyy）
+  g_familyname/java-bootcamp-learner/
+```
+
+以降のコマンドでは、clone の場所を変数 `CLONE` で表します。**配付する学習者に合わせて、`LEARNER` だけを書き換えます。**
 
 ```bash
-# 例：テスト用の学習者のリポジトリ。学習者ごとに変える
-CLONE=~/repository/java-boot-camp-learners/java-boot-camp-test
+# 配付する学習者を決める（氏名。リポジトリ名 java-bootcamp-＜氏名＞ の氏名と同じ）
+LEARNER=x_yyyy
+
+# 以降のコマンドは、そのまま使える
+CLONE=~/rts/java-bootcamp-learners/$LEARNER/java-bootcamp-learner
 ```
+
+### 学習者が複数いるとき
+
+- **配付は、学習者ごとに実行します**（`LEARNER` を変えて、同じ手順を繰り返す）。push と PR は外部への送信なので、学習者ごとに中身（`diff --stat`）を確かめてから実行します。ループで一括実行はしません。
+- 手順1（`deliver.py` でブランチを作るところまで）はローカルだけの処理なので、全員分をまとめて作ってもかまいません。
+
+```bash
+# 例：全員分の Ch2 の配付ブランチだけを、まとめて作る（push と PR は含まない）
+for LEARNER in x_yyyy g_familyname; do
+  python3 tools/delivery/deliver.py ch02 ~/rts/java-bootcamp-learners/$LEARNER/java-bootcamp-learner
+done
+```
+
+- 学習者によって進み具合が違うときは、まとめず、1人ずつ実行します。
+- PR の本文（`dist/pr-body/chNN.md`）は、学習者に関係なく同じ内容なので、全員で共通に使えます。
 
 ## 一覧
 

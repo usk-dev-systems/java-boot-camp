@@ -1,4 +1,4 @@
-"""学習者用リポジトリ（java-bootcamp-learner）に、教材を届ける準備をする。
+"""学習者用リポジトリ（GitHub 上は java-bootcamp-＜氏名＞。講師の PC の clone のフォルダ名は java-bootcamp-learner）に、教材を届ける準備をする。
 
 手順書：docs/instructor/delivery-guide.md
 

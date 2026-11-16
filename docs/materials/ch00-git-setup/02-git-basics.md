@@ -23,7 +23,7 @@ GitHub にあるリポジトリを、自分の PC に丸ごとコピーする操
 
 ```
 GitHub（共有の場所）
-  java-bootcamp-learner（ファイル＋台帳）
+  java-bootcamp-＜自分の氏名＞（ファイル＋台帳）
         │
         │  clone（台帳ごとコピーする）
         ▼

@@ -39,7 +39,8 @@ IntelliJ では、▶ ボタンを押すと ① と ② が続けて行われま
 1. IntelliJ で `practice\java` を開く
 2. 左のツリーで `src` → `main` → `java` を右クリック → **New → Package**
 3. `bootcamp.ch01` と入力して Enter
-4. 同じように `bootcamp.ch01.exercise` も作る
+
+> 💡 演習用のパッケージ（`bootcamp.ch01.exercise`）は、あとの演習 1-1 の前に作ります。先に作ると、IntelliJ のツリーでは `bootcamp.ch01.exercise` が1行にまとめて表示され、`bootcamp.ch01` が単独で出てこないため、`Hello` を作る場所を間違えやすくなります。
 
 ### サンプル 1-A：Hello World
 
@@ -75,6 +76,8 @@ public class Hello {
 > 💡 `public static void main(String[] args)` は、今は「おまじない」として覚えてかまいません。IntelliJ では `main` と打って Tab キーを押すと自動で書いてくれます。
 
 ### 演習 1-1（5分）
+
+演習用のパッケージを作ります。`src` → `main` → `java` を右クリック → **New → Package** で `bootcamp.ch01.exercise` と入力して Enter。
 
 `bootcamp.ch01.exercise` に `Ex0101` というクラスを作り、次の3行を表示してください。
 

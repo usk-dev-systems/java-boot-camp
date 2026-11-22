@@ -52,14 +52,14 @@ package bootcamp.ch01;
 public class Hello {
 
     public static void main(String[] args) {
-        System.out.println("Hello, Java!");
+        System.out.println("Hello, World!");
     }
 }
 ```
 
 3. `main` の行の左にある ▶ → **Run 'Hello.main()'**
 
-✅ 画面下に `Hello, Java!` と表示されれば成功です。
+✅ 画面下に `Hello, World!` と表示されれば成功です。
 
 ### プログラムの形を読む
 

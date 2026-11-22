@@ -10,9 +10,9 @@ import org.junit.jupiter.api.Test;
 class Ch0101HelloTest {
 
     @Test
-    @DisplayName("Hello, Java! と表示される")
+    @DisplayName("Hello, World! と表示される")
     void printsHello() {
         String output = Checker.runMain("bootcamp.ch01.Hello");
-        assertEquals("Hello, Java!", output, "表示が課題文の「完了条件」と違います");
+        assertEquals("Hello, World!", output, "表示が課題文の「完了条件」と違います");
     }
 }
